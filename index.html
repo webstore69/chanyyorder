@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
-  <meta name="theme-color" content="<?= initialTheme.BG_COLOR || '#fff6e5' ?>">
+  <meta name="theme-color" content="#fff6e5">
   <title>CHANYY.order</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,17 +12,17 @@
 
   <style>
     :root {
-      --blue: <?= initialTheme.PRIMARY_COLOR || '#8c2f37' ?>;
+      --blue: #8c2f37;
       --blue-dark: #70242c;
       --orange: #b96a55;
-      --red: <?= initialTheme.ACCENT_COLOR || '#8c2f37' ?>;
+      --red: #8c2f37;
       --text: #222;
       --muted: #777;
-      --page: <?= initialTheme.BG_COLOR || '#fff6e5' ?>;
+      --page: #fff6e5;
       --line: #eadcc9;
       --white: #fffdf8;
-      --header-bg: <?= initialTheme.HEADER_BG || '#e8cdbb' ?>;
-      --hero-bg: <?= initialTheme.HERO_BG || '#f8ead6' ?>;
+      --header-bg: #e8cdbb;
+      --hero-bg: #f8ead6;
     }
 
     * { box-sizing: border-box; }
@@ -482,7 +481,6 @@
       border-radius: 14px;
     }
 
-    /* Ảnh chính trang chi tiết: KHÔNG zoom ở ngoài, chỉ click để mở trình xem zoom */
     .main-image-wrap {
       position: relative;
       border-radius: 12px;
@@ -624,7 +622,6 @@
     .share-btn { flex:1; min-height:46px; padding:11px 14px; border:1px solid #dce1e7; border-radius:9px; background:#fff; color:var(--blue); font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:7px; }
     .share-btn:hover { background:#f8efe2; border-color:#c99b8b; }
 
-    /* Trình xem ảnh phóng to toàn màn hình */
     .image-viewer { display:none; position:fixed; inset:0; z-index:1000; background:rgba(12,10,10,.96); color:#fff; }
     .image-viewer.open { display:flex; flex-direction:column; }
     .viewer-top-bar {
@@ -669,7 +666,6 @@
       touch-action: none;
       cursor: zoom-out;
     }
-    /* Giữ nguyên khả năng nhấn giữ màn hình để lưu ảnh trên điện thoại */
     .viewer-stage img {
       max-width: 100%;
       max-height: 100%;
@@ -699,7 +695,6 @@
       background: #fff;
     }
 
-    /* Hộp thoại chia sẻ sản phẩm */
     .share-modal { display:none; position:fixed; inset:0; z-index:1100; background:rgba(34,18,18,.58); align-items:center; justify-content:center; padding:16px; }
     .share-modal.open { display:flex; }
     .share-card { width:100%; max-width:430px; background:#fffdf8; border:1px solid #eadcc9; border-radius:16px; padding:22px; box-shadow:0 16px 40px rgba(0,0,0,.24); }
@@ -713,7 +708,6 @@
     .share-app-btn:hover { background:#f8ead6; }
     .share-close-btn { margin-top:12px; width:100%; padding:10px; border:1px solid #eadcc9; border-radius:9px; background:#f8efe2; color:#65433f; font-weight:700; cursor:pointer; }
 
-    /* Nút liên hệ Messenger dạng viên thuốc gọn gàng ở góc phải dưới */
     .floating-contact {
       position: fixed;
       right: 20px;
@@ -737,7 +731,6 @@
     .floating-contact:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(8,102,255,.38); }
     .floating-contact svg { width: 19px; height: 19px; fill: currentColor; flex-shrink: 0; }
 
-    /* Sản phẩm liên quan */
     .related-section { margin:30px 0 12px; }
     .related-heading { margin:0 0 16px; color:var(--blue); font-size:21px; font-weight: 700; }
     .related-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; }
@@ -764,7 +757,6 @@
       .toolbar { flex-direction: column; gap: 9px; margin-bottom: 15px; }
       .search { width: 100%; }
 
-      /* Thanh danh mục cuộn ngang 1 hàng trên Mobile */
       .category-section { margin-bottom: 18px; }
       .category-list {
         display: flex;
@@ -826,7 +818,6 @@
       .floating-contact .contact-label-short { display: none; }
     }
 
-    /* Chuyển động mượt mà */
     html { scroll-behavior: smooth; }
     .page-enter { animation: chanyyFadeUp .38s ease both; }
     .hero-box, .category-section, .section-heading-row, .footer,
@@ -872,7 +863,6 @@
       .product-card:hover .product-image { transform: none; }
     }
 
-    /* Lớp phủ hiệu ứng rơi biến mất dần từ trên xuống dưới */
     .seasonal-canvas {
       position: fixed;
       inset: 0;
@@ -892,25 +882,11 @@
       animation: chanyyFall linear infinite;
     }
     @keyframes chanyyFall {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, -10px, 0) rotate(0deg) scale(0.95);
-      }
-      12% {
-        opacity: 0.85;
-      }
-      50% {
-        opacity: 0.42;
-        transform: translate3d(18px, 42vh, 0) rotate(140deg) scale(0.9);
-      }
-      85% {
-        opacity: 0;
-        transform: translate3d(-12px, 76vh, 0) rotate(260deg) scale(0.8);
-      }
-      100% {
-        opacity: 0;
-        transform: translate3d(-14px, 85vh, 0) rotate(300deg) scale(0.8);
-      }
+      0% { opacity: 0; transform: translate3d(0, -10px, 0) rotate(0deg) scale(0.95); }
+      12% { opacity: 0.85; }
+      50% { opacity: 0.42; transform: translate3d(18px, 42vh, 0) rotate(140deg) scale(0.9); }
+      85% { opacity: 0; transform: translate3d(-12px, 76vh, 0) rotate(260deg) scale(0.8); }
+      100% { opacity: 0; transform: translate3d(-14px, 85vh, 0) rotate(300deg) scale(0.8); }
     }
   </style>
 </head>
@@ -922,15 +898,15 @@
       <a href="#" class="logo" aria-label="CHANYY.order - Trang chủ">
         <span class="logo-wordmark">CHANYY.order</span>
       </a>
-      <div class="header-note"><?= initialTheme.HEADER_NOTE ?></div>
+      <div class="header-note">Tủ đồ tuyển chọn - Order Quảng Châu, Taobao, 1688,...</div>
     </div>
   </header>
 
   <section class="hero" id="hero">
     <div class="hero-box">
       <div class="hero-content">
-        <h1><?= initialTheme.HERO_TITLE ?></h1>
-        <div class="hero-tag"><?= initialTheme.HERO_TAG ?></div>
+        <h1>KHÁM PHÁ CÙNG CHANYY.order</h1>
+        <div class="hero-tag">Vì sao nên chọn hàng order Taobao?</div>
         <ul class="hero-list">
           <li><strong>Bắt kịp xu hướng sớm nhất:</strong> Mẫu mới liên tục, đa dạng phong cách, khó đụng hàng</li>
           <li><strong>Giá tốt tận gốc:</strong> Tối ưu chi phí, chất lượng tuyển chọn từ xưởng uy tín</li>
@@ -979,7 +955,9 @@
         </div>
       </div>
 
-      <div id="productGrid" class="product-grid"></div>
+      <div id="productGrid" class="product-grid">
+        <div class="message">Đang tải danh sách sản phẩm...</div>
+      </div>
 
       <div id="loadMoreWrap" class="load-more-wrap" style="display:none;">
         <button type="button" id="loadMoreBtn" class="load-more-btn">Xem thêm sản phẩm</button>
@@ -996,7 +974,7 @@
     <div class="brand-footer">
       <div class="brand-contact-item">
         <span class="brand-contact-label">Facebook</span>
-        <a id="footerFacebookLink" href="#" target="_blank" rel="noopener noreferrer">Lê Trần Ý (Chanyy Order)</a>
+        <a id="footerFacebookLink" href="https://www.facebook.com/chanyy.order?locale=vi_VN" target="_blank" rel="noopener noreferrer">Lê Trần Ý (Chanyy Order)</a>
       </div>
       <div class="brand-contact-item">
         <span class="brand-contact-label">Instagram</span>
@@ -1010,7 +988,6 @@
     <div class="brand-copyright">© CHANYY.order · All Rights Reserved.</div>
   </footer>
 
-  <!-- Trình xem ảnh toàn màn hình: bỏ nút Lưu ảnh (nhấn giữ vào ảnh để lưu), bấm khoảng trống nền đen hoặc dấu X để thoát -->
   <div id="imageViewer" class="image-viewer" aria-hidden="true">
     <div class="viewer-top-bar">
       <span id="viewerCounter" class="viewer-counter">1 / 1</span>
@@ -1022,7 +999,6 @@
     <div id="viewerDots" class="viewer-dots"></div>
   </div>
 
-  <!-- Hộp thoại chia sẻ sản phẩm -->
   <div id="shareModal" class="share-modal" aria-hidden="true">
     <div class="share-card" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
       <h3 id="shareModalTitle">Chia sẻ sản phẩm</h3>
@@ -1039,7 +1015,7 @@
     </div>
   </div>
 
-  <a id="floatingContact" class="floating-contact" href="#" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ Facebook - Tư vấn và đặt hàng">
+  <a id="floatingContact" class="floating-contact" href="https://www.facebook.com/chanyy.order?locale=vi_VN" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ Facebook - Tư vấn và đặt hàng">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.15 2 11.27c0 2.92 1.47 5.52 3.77 7.2V22l3.45-1.9c.88.24 1.81.37 2.78.37 5.52 0 10-4.15 10-9.27S17.52 2 12 2zm1.03 12.48-2.55-2.72-4.98 2.72 5.48-5.82 2.61 2.72 4.92-2.72-5.48 5.82z"/></svg>
     <span class="contact-label-full">Liên hệ Facebook - Tư vấn &amp; Đặt hàng</span>
     <span class="contact-label-short">Tư vấn &amp; Đặt hàng</span>
@@ -1047,17 +1023,16 @@
 
   <script>
     /********************************************************
-     * CẤU HÌNH HÌNH ẢNH & MẠNG XÃ HỘI
+     * CẤU HÌNH API GOOGLE APPS SCRIPT & MẠNG XÃ HỘI
      ********************************************************/
-    const HERO_CLOTHES_IMAGE_URL = 'https://drive.google.com/file/d/1o7Jj4Zr-A1g_2k03hdB7AKcA71nNm6yv/view?usp=drive_link';
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzXio9mMmKEb6aylEigFlknkl4UUUrijN24H77-H7a-Z56rzeKTh0h4sHkIpACtxg7h/exec';
+    const HERO_CLOTHES_IMAGE_URL = 'imweb.jpg';
     const FACEBOOK_PROFILE_URL = 'https://www.facebook.com/chanyy.order?locale=vi_VN';
     const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/chanyy.order/';
     const PAGE_BATCH_SIZE = 24;
 
-    const INITIAL_PRODUCT_ID = <?!= JSON.stringify(initialProductId).replace(/</g, '\\u003c') ?>;
-    const SERVER_WEBAPP_URL = <?!= JSON.stringify(typeof webAppUrl !== 'undefined' ? webAppUrl : '').replace(/</g, '\\u003c') ?>;
-    const INITIAL_THEME = <?!= JSON.stringify(initialTheme).replace(/</g, '\\u003c') ?>;
-    const INITIAL_PRODUCTS_RAW = <?!= JSON.stringify(initialProducts).replace(/</g, '\\u003c') ?>;
+    const urlQueryParams = new URLSearchParams(window.location.search);
+    const INITIAL_PRODUCT_ID = (urlQueryParams.get('p') || '').trim();
 
     function unpackProducts(rawList) {
       if (!Array.isArray(rawList)) return [];
@@ -1074,16 +1049,15 @@
       });
     }
 
-    let products = unpackProducts(INITIAL_PRODUCTS_RAW);
+    let products = [];
     let currentFilteredProducts = [];
     let renderedCount = 0;
-    let isProductsLoaded = products.length > 0 || Array.isArray(INITIAL_PRODUCTS_RAW);
+    let isProductsLoaded = false;
     let selectedCategory = '';
     let activeSuggestionIndex = -1;
     let lastHomeScrollY = 0;
     let isDetailViewActive = false;
     let detailHistoryStack = [];
-    let webAppBaseUrl = String(SERVER_WEBAPP_URL || '').split('?')[0].split('#')[0];
 
     let viewerImages = [];
     let viewerIndex = 0;
@@ -1091,14 +1065,6 @@
     let viewerPosX = 0;
     let viewerPosY = 0;
     let currentShareProduct = null;
-
-    if (typeof google !== 'undefined' && google.script && google.script.url && google.script.url.getLocation) {
-      google.script.url.getLocation(function(loc) {
-        if (loc && loc.href && /script\.google\.com\/macros\/s\//.test(loc.href)) {
-          webAppBaseUrl = loc.href.split('?')[0].split('#')[0];
-        }
-      });
-    }
 
     function normalizeText(value) {
       return String(value || '').toLocaleLowerCase('vi')
@@ -1128,19 +1094,15 @@
       if (value === null || value === undefined || String(value).trim() === '') {
         return 'Liên hệ';
       }
-
       const raw = String(value).trim();
-
       if (/[xX]/.test(raw) && /\d/.test(raw)) {
         const token = raw.toUpperCase().replace(/[^0-9X]/g, '');
         if (!token) return 'Liên hệ';
         const formattedMasked = token.replace(/\B(?=(\d|X){3}(?!(\d|X)))/g, '.');
         return formattedMasked + ' đ';
       }
-
       const cleaned = raw.replace(/[^\d-]/g, '');
       const number = Number(cleaned);
-
       if (!Number.isFinite(number) || number <= 0) return 'Liên hệ';
       return number.toLocaleString('vi-VN') + ' đ';
     }
@@ -1148,7 +1110,6 @@
     function getCompatibleImageUrls(urlOrId, width) {
       const original = String(urlOrId || '').trim();
       if (!original) return [];
-
       const targetWidth = width || 1200;
       let fileId = '';
 
@@ -1162,7 +1123,6 @@
       }
 
       if (!fileId) return [original];
-
       const id = encodeURIComponent(fileId);
       return Array.from(new Set([
         'https://lh3.googleusercontent.com/d/' + id + '=w' + targetWidth,
@@ -1174,12 +1134,10 @@
     function setCompatibleImage(img, urlOrId, onFinalError, width) {
       const urls = getCompatibleImageUrls(urlOrId, width || 1200);
       let index = 0;
-
       if (!urls.length) {
         if (typeof onFinalError === 'function') onFinalError();
         return;
       }
-
       img.onerror = function() {
         index += 1;
         if (index < urls.length) {
@@ -1251,40 +1209,15 @@
 
       const maiVangSvg =
         '<svg viewBox="0 0 64 64" width="1em" height="1em" style="display:block;filter:drop-shadow(0 2px 4px rgba(212,136,6,0.35));">' +
-          '<defs>' +
-            '<radialGradient id="maiGrad" cx="50%" cy="50%" r="50%">' +
-              '<stop offset="0%" stop-color="#ffe57f"/>' +
-              '<stop offset="65%" stop-color="#ffca28"/>' +
-              '<stop offset="100%" stop-color="#f59e0b"/>' +
-            '</radialGradient>' +
-          '</defs>' +
-          '<g fill="url(#maiGrad)">' +
-            '<ellipse cx="32" cy="14" rx="10" ry="12"/>' +
-            '<ellipse cx="32" cy="14" rx="10" ry="12" transform="rotate(72 32 32)"/>' +
-            '<ellipse cx="32" cy="14" rx="10" ry="12" transform="rotate(144 32 32)"/>' +
-            '<ellipse cx="32" cy="14" rx="10" ry="12" transform="rotate(216 32 32)"/>' +
-            '<ellipse cx="32" cy="14" rx="10" ry="12" transform="rotate(288 32 32)"/>' +
-          '</g>' +
+          '<defs><radialGradient id="maiGrad" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffe57f"/><stop offset="65%" stop-color="#ffca28"/><stop offset="100%" stop-color="#f59e0b"/></radialGradient></defs>' +
+          '<g fill="url(#maiGrad)"><ellipse cx="32" cy="14" rx="10" ry="12"/><ellipse cx="32" cy="14" rx="10" ry="12" transform="rotate(72 32 32)"/><ellipse cx="32" cy="14" rx="10" ry="12" transform="rotate(144 32 32)"/><ellipse cx="32" cy="14" rx="10" ry="12" transform="rotate(216 32 32)"/><ellipse cx="32" cy="14" rx="10" ry="12" transform="rotate(288 32 32)"/></g>' +
           '<circle cx="32" cy="32" r="5.5" fill="#d84315"/>' +
-          '<g stroke="#e65100" stroke-width="1.4" stroke-linecap="round">' +
-            '<line x1="32" y1="32" x2="32" y2="22"/><circle cx="32" cy="21" r="1.4" fill="#ffeb3b" stroke="none"/>' +
-            '<line x1="32" y1="32" x2="41" y2="29"/><circle cx="42" cy="29" r="1.4" fill="#ffeb3b" stroke="none"/>' +
-            '<line x1="32" y1="32" x2="38" y2="40"/><circle cx="38.5" cy="41" r="1.4" fill="#ffeb3b" stroke="none"/>' +
-            '<line x1="32" y1="32" x2="26" y2="40"/><circle cx="25.5" cy="41" r="1.4" fill="#ffeb3b" stroke="none"/>' +
-            '<line x1="32" y1="32" x2="23" y2="29"/><circle cx="22" cy="29" r="1.4" fill="#ffeb3b" stroke="none"/>' +
-          '</g>' +
+          '<g stroke="#e65100" stroke-width="1.4" stroke-linecap="round"><line x1="32" y1="32" x2="32" y2="22"/><circle cx="32" cy="21" r="1.4" fill="#ffeb3b" stroke="none"/><line x1="32" y1="32" x2="41" y2="29"/><circle cx="42" cy="29" r="1.4" fill="#ffeb3b" stroke="none"/><line x1="32" y1="32" x2="38" y2="40"/><circle cx="38.5" cy="41" r="1.4" fill="#ffeb3b" stroke="none"/><line x1="32" y1="32" x2="26" y2="40"/><circle cx="25.5" cy="41" r="1.4" fill="#ffeb3b" stroke="none"/><line x1="32" y1="32" x2="23" y2="29"/><circle cx="22" cy="29" r="1.4" fill="#ffeb3b" stroke="none"/></g>' +
         '</svg>';
 
       const symbolsMap = {
         snow: ['❄️', '🎄', '❅'],
-        tet: [
-          { html: maiVangSvg, isMai: true },
-          { html: maiVangSvg, isMai: true },
-          { text: '🌸', isMai: false },
-          { html: maiVangSvg, isMai: true },
-          { html: maiVangSvg, isMai: true },
-          { text: '🌸', isMai: false }
-        ],
+        tet: [{ html: maiVangSvg }, { html: maiVangSvg }, { text: '🌸' }, { html: maiVangSvg }, { text: '🌸' }],
         heart: ['❤️', '💋', '💖']
       };
       const symbols = symbolsMap[effect] || [];
@@ -1295,7 +1228,6 @@
         const flake = document.createElement('span');
         flake.className = 'seasonal-flake';
         const item = symbols[i % symbols.length];
-
         if (typeof item === 'object') {
           if (item.html) {
             flake.innerHTML = item.html;
@@ -1312,13 +1244,11 @@
           }
           flake.style.fontSize = (13 + Math.random() * 9) + 'px';
         }
-
         flake.style.left = (Math.random() * 96 + 2) + '%';
         flake.style.animationDuration = (6.5 + Math.random() * 6) + 's';
         flake.style.animationDelay = (-Math.random() * 9) + 's';
         canvas.appendChild(flake);
       }
-
       canvas.style.display = location.hash.match(/^#p=(.*)$/) ? 'none' : 'block';
     }
 
@@ -1333,38 +1263,40 @@
       grid.appendChild(box);
     }
 
-    function backgroundRefreshProducts() {
-      if (typeof google === 'undefined' || !google.script || !google.script.run) return;
+    async function loadStorefrontFromApi() {
+      try {
+        const response = await fetch(GAS_API_URL + '?action=data');
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const payload = await response.json();
 
-      google.script.run
-        .withSuccessHandler(function(payload) {
-          if (payload && Array.isArray(payload.products)) {
-            products = unpackProducts(payload.products);
-            isProductsLoaded = true;
-            if (payload.theme) applyStoreTheme(payload.theme);
-            renderCategories();
-            if (!isDetailViewActive) renderProducts();
+        if (payload && Array.isArray(payload.products)) {
+          products = unpackProducts(payload.products);
+          isProductsLoaded = true;
+          if (payload.theme) applyStoreTheme(payload.theme);
+          renderCategories();
+          if (isDetailViewActive) {
+            renderRoute();
+          } else {
+            renderProducts();
           }
-        })
-        .getStorefrontData(false);
+        }
+      } catch (err) {
+        if (!isProductsLoaded) {
+          showGridMessage('Không thể tải dữ liệu sản phẩm. Vui lòng kiểm tra kết nối mạng hoặc tải lại trang.', true);
+        }
+      }
     }
 
     function matchesAllKeywords(product, rawKeyword) {
       const words = normalizeWords(rawKeyword);
       if (!words.length) return true;
-
       const haystackText = normalizeText(
         String(product.name || '') + ' ' + String(product.id || '') + ' ' + String(product.category || '')
       );
       const haystackCompact = normalizeCompact(
         String(product.name || '') + ' ' + String(product.id || '') + ' ' + String(product.category || '')
       );
-
-      const allWordsMatch = words.every(function(w) {
-        return haystackText.includes(w);
-      });
-      if (allWordsMatch) return true;
-
+      if (words.every(function(w) { return haystackText.includes(w); })) return true;
       return haystackCompact.includes(words.join(''));
     }
 
@@ -1380,10 +1312,8 @@
         container.textContent = source;
         return container;
       }
-
       const pattern = new RegExp('(' + terms.map(escapeRegExp).join('|') + ')', 'gi');
-      const parts = source.split(pattern);
-      parts.forEach(function(part) {
+      source.split(pattern).forEach(function(part) {
         if (!part) return;
         const isMatch = terms.some(function(t) {
           return part.toLocaleLowerCase('vi') === t.toLocaleLowerCase('vi');
@@ -1423,15 +1353,12 @@
       const scored = [];
       products.forEach(function(p) {
         if (!matchesAllKeywords(p, rawKeyword)) return;
-
         const nameNorm = normalizeText(p.name);
         const idCompact = normalizeCompact(p.id);
         let score = 50;
-
         if (idCompact === compactKeyword) score += 120;
         else if (idCompact.startsWith(compactKeyword)) score += 95;
         else if (idCompact.includes(compactKeyword)) score += 70;
-
         if (nameNorm.startsWith(words[0])) score += 40;
         scored.push({ product: p, score: score });
       });
@@ -1533,9 +1460,7 @@
       raw.split('&').forEach(function(pair) {
         const eqIdx = pair.indexOf('=');
         if (eqIdx > 0) {
-          const k = pair.slice(0, eqIdx);
-          const v = decodeURIComponent(pair.slice(eqIdx + 1));
-          queryMap[k] = v;
+          queryMap[pair.slice(0, eqIdx)] = decodeURIComponent(pair.slice(eqIdx + 1));
         }
       });
 
@@ -1683,6 +1608,11 @@
     }
 
     function renderProducts() {
+      if (!isProductsLoaded) {
+        showGridMessage('Đang tải danh sách sản phẩm...', false);
+        return;
+      }
+
       const rawKeyword = document.getElementById('search').value.trim();
       const sort = document.getElementById('sortProducts').value;
       const grid = document.getElementById('productGrid');
@@ -1726,8 +1656,7 @@
 
     function getFacebookProfileUrl() {
       const url = String(FACEBOOK_PROFILE_URL || '').trim();
-      if (!/^https:\/\/www\.facebook\.com\//i.test(url) ||
-          url.indexOf('THAY_BANG_LINK_FACEBOOK_CA_NHAN') !== -1) return '';
+      if (!/^https:\/\/www\.facebook\.com\//i.test(url)) return '';
       return url;
     }
 
@@ -1741,22 +1670,24 @@
       if (url) {
         button.href = url;
         button.target = '_blank';
-      } else {
-        button.href = '#';
-        button.addEventListener('click', function(event) {
-          event.preventDefault();
-          alert('Chưa cấu hình đường dẫn Facebook. Hãy nhập URL trang cá nhân tại FACEBOOK_PROFILE_URL trong Index.html.');
-        });
       }
     }
 
     function renderDetail(id) {
+      const target = document.getElementById('detailContent');
+      target.innerHTML = '';
+
+      if (!isProductsLoaded) {
+        const loadingMsg = document.createElement('div');
+        loadingMsg.className = 'message';
+        loadingMsg.textContent = 'Đang tải thông tin sản phẩm...';
+        target.appendChild(loadingMsg);
+        return;
+      }
+
       const p = products.find(function(item) {
         return String(item.id) === String(id);
       });
-
-      const target = document.getElementById('detailContent');
-      target.innerHTML = '';
 
       if (!p) {
         const message = document.createElement('div');
@@ -1830,7 +1761,6 @@
         mainWrap.appendChild(mainImage);
         if (images.length > 1) mainWrap.appendChild(dotsWrap);
 
-        // Hỗ trợ vuốt trái/phải đổi ảnh trên điện thoại (không zoom ở ngoài)
         let touchStartX = 0;
         let touchDeltaX = 0;
         let isSwiping = false;
@@ -1870,7 +1800,6 @@
         mainWrap.appendChild(placeholder);
       }
 
-      // Click trực tiếp vào ảnh để mở chế độ xem toàn màn hình & zoom
       mainImage.addEventListener('click', function() {
         if (images.length) {
           openImageViewer(images, currentDetailImgIndex);
@@ -1936,18 +1865,9 @@
       const messenger = document.createElement('a');
       messenger.className = 'messenger-btn';
       messenger.textContent = 'Liên hệ Facebook - Tư vấn & Đặt hàng';
-
-      if (messengerUrl) {
-        messenger.href = messengerUrl;
-        messenger.target = '_blank';
-        messenger.rel = 'noopener noreferrer';
-      } else {
-        messenger.href = '#';
-        messenger.addEventListener('click', function(event) {
-          event.preventDefault();
-          alert('Chưa cấu hình đường dẫn Facebook. Hãy thay FACEBOOK_PROFILE_URL bằng URL trang cá nhân trong Index.html.');
-        });
-      }
+      messenger.href = messengerUrl || '#';
+      messenger.target = '_blank';
+      messenger.rel = 'noopener noreferrer';
 
       right.appendChild(messenger);
 
@@ -2112,17 +2032,7 @@
     }
 
     function getShareableProductUrl(product) {
-      let baseUrl = webAppBaseUrl;
-
-      if (!baseUrl || !/^https?:\/\//i.test(baseUrl)) {
-        const referrer = document.referrer || '';
-        if (/script\.google\.com\/macros\/s\//.test(referrer)) {
-          baseUrl = referrer.split('?')[0].split('#')[0];
-        } else {
-          baseUrl = window.location.href.split('?')[0].split('#')[0];
-        }
-      }
-
+      const baseUrl = window.location.origin + window.location.pathname;
       return baseUrl + '?p=' + encodeURIComponent(product.id);
     }
 
@@ -2251,7 +2161,6 @@
       }
     }
 
-    applyStoreTheme(INITIAL_THEME);
     setupBrandMedia();
     setupFloatingContact();
 
@@ -2264,7 +2173,7 @@
       searchInput.value = '';
       updateSearchClearButton();
       hideSearchSuggestions();
-      history.pushState(null, '', window.location.pathname + window.location.search);
+      history.pushState(null, '', window.location.pathname);
       renderRoute();
       window.scrollTo(0, 0);
     });
@@ -2346,7 +2255,6 @@
 
     document.getElementById('viewerClose').addEventListener('click', closeImageViewer);
 
-    // Bấm vào khoảng trống nền đen bên ngoài bức ảnh để thoát trình xem ảnh
     imageViewer.addEventListener('click', function(event) {
       if (event.target === imageViewer || event.target === viewerStage || event.target.id === 'viewerDots') {
         closeImageViewer();
@@ -2421,7 +2329,6 @@
       if (e.touches.length === 0) touchMode = '';
     });
 
-    // Zoom bằng con lăn chuột hoặc click đúp trên máy tính khi đang ở trong trình xem ảnh
     viewerStage.addEventListener('wheel', function(e) {
       e.preventDefault();
       const delta = e.deltaY < 0 ? 0.25 : -0.25;
@@ -2492,8 +2399,7 @@
       window.location.hash = '#p=' + encodeURIComponent(INITIAL_PRODUCT_ID);
     }
     renderRoute();
-
-    window.setInterval(backgroundRefreshProducts, 300000);
+    loadStorefrontFromApi();
   </script>
 </body>
 </html>
