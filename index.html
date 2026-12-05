@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+  <meta name="theme-color" content="<?= initialTheme.BG_COLOR || '#fff6e5' ?>">
+  <title>CHANYY.order</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Paytone+One&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: <?= initialTheme.PRIMARY_COLOR || '#8c2f37' ?>;
+      --blue-dark: #70242c;
+      --orange: #b96a55;
+      --red: <?= initialTheme.ACCENT_COLOR || '#8c2f37' ?>;
+      --text: #222;
+      --muted: #777;
+      --page: <?= initialTheme.BG_COLOR || '#fff6e5' ?>;
+      --line: #eadcc9;
+      --white: #fffdf8;
+      --header-bg: <?= initialTheme.HEADER_BG || '#e8cdbb' ?>;
+      --hero-bg: <?= initialTheme.HERO_BG || '#f8ead6' ?>;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', Arial, Helvetica, sans-serif;
+      background: var(--page);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select { font: inherit; }
+
+    .header {
+      background: var(--header-bg);
+      border-bottom: 1px solid rgba(112, 36, 44, 0.16);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+      text-decoration: none;
+    }
+
+    .logo .logo-wordmark {
+      display: inline-block;
+      font-family: 'Paytone One', 'Be Vietnam Pro', sans-serif;
+      color: var(--blue);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+    }
+
+    .header-note {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .hero {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    .hero-box {
+      background: var(--hero-bg);
+      border: 1px solid rgba(112, 36, 44, 0.14);
+      padding: 26px 32px;
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-content { min-width: 0; }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      color: var(--blue);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.2px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(112, 36, 44, 0.1);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 7px;
+      margin-bottom: 13px;
+    }
+
+    .hero-list {
+      margin: 0 0 13px;
+      padding-left: 19px;
+      color: #4a3531;
+      font-size: 14.5px;
+      line-height: 1.62;
+    }
+
+    .hero-list li { margin-bottom: 5px; }
+    .hero-list li strong { color: #36221e; font-weight: 700; }
+
+    .hero-time {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+      color: #4a3531;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hero-time svg {
+      width: 17px;
+      height: 17px;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .hero-media {
+      width: 100%;
+      max-width: 340px;
+      justify-self: end;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e6d1b8;
+      background: #fffdf8;
+      box-shadow: 0 5px 15px rgba(112, 36, 44, 0.08);
+    }
+
+    .hero-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .footer {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      color: #6e4a45;
+      padding: 28px 18px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .brand-footer {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      text-align: center;
+    }
+
+    .brand-contact-item {
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .brand-contact-label {
+      display: block;
+      color: #9a7770;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .brand-contact-item a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .brand-contact-item a:hover { text-decoration: underline; }
+
+    .brand-copyright {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #eadcc9;
+      font-size: 12px;
+      color: #987e73;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 10px 20px 55px;
+      min-height: 390px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search {
+      width: 100%;
+      min-height: 47px;
+      border: 1px solid #dce1e7;
+      border-radius: 10px;
+      background: var(--white);
+      padding: 12px 42px 12px 15px;
+      outline: none;
+    }
+
+    .search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+    .search:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(140,47,55,.10);
+    }
+
+    .search-clear-btn {
+      display: none;
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(112, 36, 44, 0.12);
+      color: var(--blue);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .search-clear-btn.visible { display: inline-flex; }
+    .search-clear-btn:hover { background: rgba(112, 36, 44, 0.22); }
+
+    .search-suggestions {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: #fffdf8;
+      border: 1px solid #e3d1bc;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(70, 30, 32, 0.14);
+      overflow: hidden;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .search-suggestions.open { display: block; }
+
+    .suggestion-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      padding: 9px 14px;
+      border: 0;
+      border-bottom: 1px solid #f2e7d8;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      color: #36221e;
+      transition: background-color .15s ease;
+    }
+
+    .suggestion-item:last-child { border-bottom: 0; }
+    .suggestion-item:hover, .suggestion-item.active { background: #f8ead6; }
+
+    .suggestion-icon {
+      width: 16px;
+      height: 16px;
+      color: #9a7770;
+      flex-shrink: 0;
+    }
+
+    .suggestion-thumb {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #f4eadb;
+      flex-shrink: 0;
+    }
+
+    .suggestion-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 14px;
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .suggestion-text mark {
+      background: transparent;
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .suggestion-meta {
+      font-size: 12px;
+      color: var(--blue);
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      margin: 0 0 18px;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 19px;
+    }
+
+    .product-card {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 25px rgba(20,35,55,.09);
+    }
+
+    .product-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: #f4eadb;
+    }
+
+    .no-image {
+      display: flex;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      align-items: center;
+      justify-content: center;
+      color: #9299a3;
+      background: #f4eadb;
+      font-size: 13px;
+    }
+
+    .product-info { padding: 13px; }
+    .product-category { color: #806b62; font-size: 12px; margin-bottom: 7px; }
+
+    .product-name {
+      font-size: 15px;
+      line-height: 1.45;
+      min-height: 43px;
+      margin: 0 0 9px;
+      font-weight: 600;
+    }
+
+    .product-price {
+      color: var(--red);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .load-more-wrap {
+      margin-top: 26px;
+      text-align: center;
+    }
+
+    .load-more-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border: 1.5px solid var(--blue);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color .2s ease, color .2s ease, transform .15s ease;
+    }
+
+    .load-more-btn:hover {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .load-more-btn:active {
+      transform: scale(.97);
+    }
+
+    .message {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 45px 15px;
+      line-height: 1.6;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .message.error {
+      color: #a52828;
+      background: #fff7f7;
+      border-color: #f2cccc;
+    }
+
+    .detail { display: none; }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 17px;
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 32px;
+      padding: 25px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    /* Ảnh chính trang chi tiết: KHÔNG zoom ở ngoài, chỉ click để mở trình xem zoom */
+    .main-image-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f8efe2;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .main-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      background: #f8efe2;
+      border-radius: 12px;
+      cursor: zoom-in;
+      touch-action: pan-y;
+      transition: transform .28s cubic-bezier(.22,.61,.36,1), opacity .22s ease;
+      will-change: transform, opacity;
+    }
+
+    .detail-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(54, 34, 30, 0.42);
+      backdrop-filter: blur(4px);
+      z-index: 3;
+    }
+
+    .detail-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      transition: all .2s ease;
+    }
+
+    .detail-dot.active {
+      width: 16px;
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    .album {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .album-thumb {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #f4eadb;
+    }
+
+    .album-thumb.selected { border-color: var(--blue); }
+
+    .detail-category { color: #806b62; font-size: 13px; margin-bottom: 10px; }
+
+    .detail-name {
+      margin: 0 0 14px;
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .detail-price {
+      color: var(--red);
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 17px;
+    }
+
+    .product-code { color: #806b62; font-size: 13px; margin: 12px 0; }
+
+    .description {
+      color: #555;
+      line-height: 1.8;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+      margin: 14px 0 22px;
+    }
+
+    .messenger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 380px;
+      padding: 15px 16px;
+      border: 0;
+      border-radius: 9px;
+      background: #0866ff;
+      color: white;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .messenger-btn:hover { background: #0054dc; }
+
+    .messenger-note {
+      max-width: 380px;
+      color: #806b62;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 9px;
+    }
+
+    .category-section { margin: 0 0 22px; }
+    .category-heading { margin: 0 0 10px; color: #765d56; font-size: 14px; font-weight: 700; }
+    .category-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 10px; }
+    .category-chip { min-width: 0; min-height: 48px; padding: 10px 12px; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 0; border: 1px solid #eadcc9; border-radius: 12px; background: #fffdf8; color: #65433f; cursor: pointer; transition: .18s ease; }
+    .category-chip:hover { transform: translateY(-2px); border-color: #c99b8b; box-shadow: 0 5px 16px rgba(90,45,45,.08); }
+    .category-chip.active { border: 2px solid var(--blue); background: rgba(112, 36, 44, 0.08); color: var(--blue); box-shadow: 0 3px 12px rgba(140,47,55,.10); }
+    .category-name { font-size: 13px; font-weight: 700; line-height: 1.3; text-align: center; overflow-wrap: anywhere; }
+    .section-heading-row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin: 8px 0 17px; }
+    .section-title { margin: 0; }
+    .section-tools { display:flex; align-items:center; gap:10px; }
+    .result-count { color:#888; font-size:12px; white-space:nowrap; }
+    .sort-select { min-height:40px; max-width:190px; padding:8px 11px; border:1px solid #e3d4c3; border-radius:9px; background:#fffdf8; color:#65433f; }
+    .detail-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:13px; max-width:380px; }
+    .share-btn { flex:1; min-height:46px; padding:11px 14px; border:1px solid #dce1e7; border-radius:9px; background:#fff; color:var(--blue); font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:7px; }
+    .share-btn:hover { background:#f8efe2; border-color:#c99b8b; }
+
+    /* Trình xem ảnh phóng to toàn màn hình */
+    .image-viewer { display:none; position:fixed; inset:0; z-index:1000; background:rgba(12,10,10,.96); color:#fff; }
+    .image-viewer.open { display:flex; flex-direction:column; }
+    .viewer-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      z-index: 4;
+    }
+    .viewer-counter {
+      font-size: 13px;
+      color: rgba(255,255,255,.85);
+      background: rgba(255,255,255,.12);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .viewer-close {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.16);
+      color: #fff;
+      font-size: 26px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .viewer-close:hover { background: rgba(255,255,255,.28); }
+    .viewer-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px 24px;
+      touch-action: none;
+      cursor: zoom-out;
+    }
+    /* Giữ nguyên khả năng nhấn giữ màn hình để lưu ảnh trên điện thoại */
+    .viewer-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transform-origin: center center;
+      transition: transform .22s cubic-bezier(.22,.61,.36,1), opacity .18s ease;
+      -webkit-touch-callout: default;
+      will-change: transform;
+      cursor: grab;
+    }
+    .viewer-dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      padding-bottom: 20px;
+    }
+    .viewer-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.35);
+      transition: all .2s ease;
+    }
+    .viewer-dot.active {
+      width: 18px;
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    /* Hộp thoại chia sẻ sản phẩm */
+    .share-modal { display:none; position:fixed; inset:0; z-index:1100; background:rgba(34,18,18,.58); align-items:center; justify-content:center; padding:16px; }
+    .share-modal.open { display:flex; }
+    .share-card { width:100%; max-width:430px; background:#fffdf8; border:1px solid #eadcc9; border-radius:16px; padding:22px; box-shadow:0 16px 40px rgba(0,0,0,.24); }
+    .share-card h3 { margin:0 0 8px; color:var(--blue); font-size:18px; }
+    .share-card p { margin:0 0 12px; color:#6e4a45; font-size:13.5px; line-height:1.5; }
+    .share-input-row { display:flex; gap:8px; }
+    .share-link-input { flex:1; min-width:0; padding:11px 12px; border:1px solid #d8c4ae; border-radius:9px; background:#f8efe2; color:#36221e; font-size:13px; }
+    .share-copy-btn { padding:11px 16px; border:0; border-radius:9px; background:var(--blue); color:#fff; font-weight:700; cursor:pointer; white-space:nowrap; }
+    .share-quick-apps { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+    .share-app-btn { display:inline-flex; align-items:center; justify-content:center; padding:10px; border-radius:9px; text-decoration:none; font-size:13px; font-weight:700; border:1px solid #eadcc9; color:#36221e; background:#fff; cursor:pointer; }
+    .share-app-btn:hover { background:#f8ead6; }
+    .share-close-btn { margin-top:12px; width:100%; padding:10px; border:1px solid #eadcc9; border-radius:9px; background:#f8efe2; color:#65433f; font-weight:700; cursor:pointer; }
+
+    /* Nút liên hệ Messenger dạng viên thuốc gọn gàng ở góc phải dưới */
+    .floating-contact {
+      position: fixed;
+      right: 20px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: #0866ff;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(8,102,255,.32);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .floating-contact:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(8,102,255,.38); }
+    .floating-contact svg { width: 19px; height: 19px; fill: currentColor; flex-shrink: 0; }
+
+    /* Sản phẩm liên quan */
+    .related-section { margin:30px 0 12px; }
+    .related-heading { margin:0 0 16px; color:var(--blue); font-size:21px; font-weight: 700; }
+    .related-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; }
+    .related-grid .product-name { font-size:13px; }
+    .related-grid .product-price { font-size:15px; }
+
+    @media (max-width: 900px) {
+      .hero-box { grid-template-columns: 1fr; gap: 20px; }
+      .hero-media { max-width: 100%; justify-self: stretch; }
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner { padding: 12px 15px; }
+      .logo .logo-wordmark { font-size: 21px; }
+      .header-note { font-size: 10px; max-width: 155px; line-height: 1.35; }
+      .brand-footer { grid-template-columns: 1fr; gap: 12px; }
+      .brand-copyright { margin-top: 16px; }
+      .hero { margin: 15px auto; padding: 0 12px; }
+      .hero-box { padding: 20px 16px; gap: 16px; }
+      .hero h1 { font-size: 21px; }
+      .hero-list { font-size: 13.5px; }
+      .container { padding: 8px 12px 45px; }
+      .toolbar { flex-direction: column; gap: 9px; margin-bottom: 15px; }
+      .search { width: 100%; }
+
+      /* Thanh danh mục cuộn ngang 1 hàng trên Mobile */
+      .category-section { margin-bottom: 18px; }
+      .category-list {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 8px;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .category-list::-webkit-scrollbar { display: none; }
+      .category-chip {
+        flex: 0 0 auto;
+        min-height: 38px;
+        padding: 8px 15px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .category-name { font-size: 12.5px; overflow-wrap: normal; }
+
+      .section-heading-row { align-items: center; flex-wrap: wrap; }
+      .section-tools { margin-left: auto; }
+      .sort-select { max-width: 175px; font-size: 12px; }
+      .result-count { display: none; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .product-info { padding: 10px; }
+      .product-name { font-size: 13px; min-height: 38px; }
+      .product-price { font-size: 16px; }
+      .product-category { font-size: 11px; }
+      .detail-layout { grid-template-columns: 1fr; padding: 13px; gap: 20px; }
+      .related-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+      .related-heading { font-size:18px; }
+
+      .messenger-btn {
+        max-width: 100%;
+        padding: 13px 12px;
+        font-size: 13px;
+      }
+      .detail-actions, .messenger-note {
+        max-width: 100%;
+      }
+
+      .floating-contact {
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        height: 44px;
+        padding: 0 15px;
+        font-size: 13px;
+      }
+      .floating-contact .contact-label-full { display: none; }
+      .floating-contact .contact-label-short { display: inline; }
+
+      .detail-name { font-size: 22px; }
+      .detail-price { font-size: 23px; }
+      .album-thumb { width: 62px; height: 62px; }
+    }
+
+    @media (min-width: 601px) {
+      .floating-contact .contact-label-short { display: none; }
+    }
+
+    /* Chuyển động mượt mà */
+    html { scroll-behavior: smooth; }
+    .page-enter { animation: chanyyFadeUp .38s ease both; }
+    .hero-box, .category-section, .section-heading-row, .footer,
+    .detail-layout, .related-section { animation: chanyyFadeUp .48s ease both; }
+    .product-card {
+      will-change: transform;
+      transition: transform .28s cubic-bezier(.2,.75,.25,1),
+                  box-shadow .28s ease, border-color .28s ease;
+    }
+    .product-card.motion-in { animation: chanyyCardIn .48s cubic-bezier(.2,.75,.25,1) both; }
+    .product-card:active { transform: scale(.985); }
+    .product-image { transition: transform .5s cubic-bezier(.2,.75,.25,1), filter .3s ease; }
+    .product-card:hover .product-image { transform: scale(1.035); }
+    .product-image-wrap { position: relative; overflow: hidden; }
+    .category-chip { transition: transform .25s cubic-bezier(.2,.75,.25,1), background .25s ease,
+                                 border-color .25s ease, box-shadow .25s ease; }
+    .category-chip:active { transform: scale(.96); }
+    .sort-select, .search, .share-btn, .messenger-btn, .floating-contact, .back-btn {
+      transition: border-color .22s ease, box-shadow .22s ease, background-color .22s ease,
+                  color .22s ease, transform .22s ease;
+    }
+    .messenger-btn:active, .share-btn:active, .floating-contact:active { transform: scale(.98); }
+    .album-thumb { transition: border-color .2s ease, transform .22s ease, box-shadow .22s ease; }
+    .album-thumb:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(90,45,45,.12); }
+    .image-viewer { opacity: 0; transition: opacity .22s ease; }
+    .image-viewer.open { opacity: 1; }
+    .floating-contact { animation: chanyyContactIn .55s .35s ease both; }
+
+    @keyframes chanyyFadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes chanyyCardIn {
+      from { opacity: 0; transform: translateY(13px) scale(.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes chanyyContactIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (hover: none) {
+      .product-card:hover { transform: none; box-shadow: none; }
+      .product-card:hover .product-image { transform: none; }
+    }
+
+    /* Lớp phủ hiệu ứng rơi biến mất dần từ trên xuống dưới */
+    .seasonal-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 35%, rgba(0,0,0,0) 78%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 35%, rgba(0,0,0,0) 78%);
+    }
+    .seasonal-flake {
+      position: absolute;
+      top: -32px;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: chanyyFall linear infinite;
+    }
+    @keyframes chanyyFall {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -10px, 0) rotate(0deg) scale(0.95);
+      }
+      12% {
+        opacity: 0.85;
+      }
+      50% {
+        opacity: 0.42;
+        transform: translate3d(18px, 42vh, 0) rotate(140deg) scale(0.9);
+      }
+      85% {
+        opacity: 0;
+        transform: translate3d(-12px, 76vh, 0) rotate(260deg) scale(0.8);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(-14px, 85vh, 0) rotate(300deg) scale(0.8);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="seasonalCanvas" class="seasonal-canvas" aria-hidden="true"></div>
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="CHANYY.order - Trang chủ">
+        <span class="logo-wordmark">CHANYY.order</span>
+      </a>
+      <div class="header-note"><?= initialTheme.HEADER_NOTE ?></div>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="hero-box">
+      <div class="hero-content">
+        <h1><?= initialTheme.HERO_TITLE ?></h1>
+        <div class="hero-tag"><?= initialTheme.HERO_TAG ?></div>
+        <ul class="hero-list">
+          <li><strong>Bắt kịp xu hướng sớm nhất:</strong> Mẫu mới liên tục, đa dạng phong cách, khó đụng hàng</li>
+          <li><strong>Giá tốt tận gốc:</strong> Tối ưu chi phí, chất lượng tuyển chọn từ xưởng uy tín</li>
+          <li><strong>Đủ size &amp; kiểu dáng:</strong> Thoải mái lựa chọn theo nhu cầu cá nhân</li>
+        </ul>
+        <p class="hero-time">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14"></polyline>
+          </svg>
+          <span>Thời gian order: 2 - 4 tuần (tùy vào tình hình cửa khẩu)</span>
+        </p>
+      </div>
+      <div class="hero-media" id="heroMediaBox" style="display:none;">
+        <img id="heroClothesImg" alt="Bộ sưu tập thời trang CHANYY.order">
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="home">
+      <div class="toolbar">
+        <div class="search-wrap" id="searchWrap">
+          <input id="search" class="search" type="search" placeholder="Tìm tên hoặc mã sản phẩm..." autocomplete="off" aria-autocomplete="list" aria-expanded="false">
+          <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="Xóa từ khóa tìm kiếm">×</button>
+          <div id="searchSuggestions" class="search-suggestions" role="listbox"></div>
+        </div>
+      </div>
+      <section class="category-section" aria-label="Danh mục sản phẩm">
+        <h3 class="category-heading">Khám phá danh mục</h3>
+        <div id="categoryList" class="category-list">
+          <button type="button" class="category-chip active" data-category="">
+            <span class="category-name">Tất cả</span>
+          </button>
+        </div>
+      </section>
+      <div class="section-heading-row">
+        <h2 class="section-title" id="productSectionTitle">Sản phẩm nổi bật</h2>
+        <div class="section-tools">
+          <span id="resultCount" class="result-count"></span>
+          <select id="sortProducts" class="sort-select" aria-label="Sắp xếp sản phẩm">
+            <option value="default">Sắp xếp: Mặc định</option>
+            <option value="priceAsc">Giá thấp đến cao</option>
+            <option value="priceDesc">Giá cao đến thấp</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+
+      <div id="loadMoreWrap" class="load-more-wrap" style="display:none;">
+        <button type="button" id="loadMoreBtn" class="load-more-btn">Xem thêm sản phẩm</button>
+      </div>
+    </section>
+
+    <section id="detail" class="detail">
+      <a href="#" class="back-btn">← Quay lại</a>
+      <div id="detailContent"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="brand-footer">
+      <div class="brand-contact-item">
+        <span class="brand-contact-label">Facebook</span>
+        <a id="footerFacebookLink" href="#" target="_blank" rel="noopener noreferrer">Lê Trần Ý (Chanyy Order)</a>
+      </div>
+      <div class="brand-contact-item">
+        <span class="brand-contact-label">Instagram</span>
+        <a id="footerInstagramLink" href="https://www.instagram.com/chanyy.order/" target="_blank" rel="noopener noreferrer">chanyy.order</a>
+      </div>
+      <div class="brand-contact-item">
+        <span class="brand-contact-label">Tel/Zalo</span>
+        <a href="tel:0336481710">0336.481.710</a>
+      </div>
+    </div>
+    <div class="brand-copyright">© CHANYY.order · All Rights Reserved.</div>
+  </footer>
+
+  <!-- Trình xem ảnh toàn màn hình: bỏ nút Lưu ảnh (nhấn giữ vào ảnh để lưu), bấm khoảng trống nền đen hoặc dấu X để thoát -->
+  <div id="imageViewer" class="image-viewer" aria-hidden="true">
+    <div class="viewer-top-bar">
+      <span id="viewerCounter" class="viewer-counter">1 / 1</span>
+      <button type="button" class="viewer-close" id="viewerClose" aria-label="Đóng">×</button>
+    </div>
+    <div class="viewer-stage" id="viewerStage">
+      <img id="viewerImage" alt="Ảnh sản phẩm">
+    </div>
+    <div id="viewerDots" class="viewer-dots"></div>
+  </div>
+
+  <!-- Hộp thoại chia sẻ sản phẩm -->
+  <div id="shareModal" class="share-modal" aria-hidden="true">
+    <div class="share-card" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+      <h3 id="shareModalTitle">Chia sẻ sản phẩm</h3>
+      <p id="shareModalStatus">Sao chép đường dẫn bên dưới để gửi cho bạn bè hoặc khách hàng:</p>
+      <div class="share-input-row">
+        <input id="shareLinkInput" class="share-link-input" type="text" readonly>
+        <button type="button" id="shareCopyBtn" class="share-copy-btn">Sao chép</button>
+      </div>
+      <div class="share-quick-apps">
+        <a id="shareFacebookBtn" class="share-app-btn" href="#" target="_blank" rel="noopener noreferrer">Gửi qua Facebook</a>
+        <button type="button" id="shareNativeBtn" class="share-app-btn">Chia sẻ khác...</button>
+      </div>
+      <button type="button" id="shareCloseBtn" class="share-close-btn">Đóng</button>
+    </div>
+  </div>
+
+  <a id="floatingContact" class="floating-contact" href="#" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ Facebook - Tư vấn và đặt hàng">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.15 2 11.27c0 2.92 1.47 5.52 3.77 7.2V22l3.45-1.9c.88.24 1.81.37 2.78.37 5.52 0 10-4.15 10-9.27S17.52 2 12 2zm1.03 12.48-2.55-2.72-4.98 2.72 5.48-5.82 2.61 2.72 4.92-2.72-5.48 5.82z"/></svg>
+    <span class="contact-label-full">Liên hệ Facebook - Tư vấn &amp; Đặt hàng</span>
+    <span class="contact-label-short">Tư vấn &amp; Đặt hàng</span>
+  </a>
+
+  <script>
+    /********************************************************
+     * CẤU HÌNH HÌNH ẢNH & MẠNG XÃ HỘI
+     ********************************************************/
+    const HERO_CLOTHES_IMAGE_URL = 'https://drive.google.com/file/d/1o7Jj4Zr-A1g_2k03hdB7AKcA71nNm6yv/view?usp=drive_link';
+    const FACEBOOK_PROFILE_URL = 'https://www.facebook.com/chanyy.order?locale=vi_VN';
+    const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/chanyy.order/';
+    const PAGE_BATCH_SIZE = 24;
+
+    const INITIAL_PRODUCT_ID = <?!= JSON.stringify(initialProductId).replace(/</g, '\\u003c') ?>;
+    const SERVER_WEBAPP_URL = <?!= JSON.stringify(typeof webAppUrl !== 'undefined' ? webAppUrl : '').replace(/</g, '\\u003c') ?>;
+    const INITIAL_THEME = <?!= JSON.stringify(initialTheme).replace(/</g, '\\u003c') ?>;
+    const INITIAL_PRODUCTS_RAW = <?!= JSON.stringify(initialProducts).replace(/</g, '\\u003c') ?>;
+
+    function unpackProducts(rawList) {
+      if (!Array.isArray(rawList)) return [];
+      return rawList.map(function(item) {
+        return {
+          id: item.i !== undefined ? item.i : item.id,
+          name: item.n !== undefined ? item.n : item.name,
+          price: item.p !== undefined ? item.p : item.price,
+          category: item.c !== undefined ? item.c : item.category,
+          description: item.d !== undefined ? item.d : item.description,
+          images: item.m !== undefined ? item.m : (item.images || []),
+          sortOrder: item.s !== undefined ? item.s : (item.sortOrder || 999999)
+        };
+      });
+    }
+
+    let products = unpackProducts(INITIAL_PRODUCTS_RAW);
+    let currentFilteredProducts = [];
+    let renderedCount = 0;
+    let isProductsLoaded = products.length > 0 || Array.isArray(INITIAL_PRODUCTS_RAW);
+    let selectedCategory = '';
+    let activeSuggestionIndex = -1;
+    let lastHomeScrollY = 0;
+    let isDetailViewActive = false;
+    let detailHistoryStack = [];
+    let webAppBaseUrl = String(SERVER_WEBAPP_URL || '').split('?')[0].split('#')[0];
+
+    let viewerImages = [];
+    let viewerIndex = 0;
+    let viewerScale = 1;
+    let viewerPosX = 0;
+    let viewerPosY = 0;
+    let currentShareProduct = null;
+
+    if (typeof google !== 'undefined' && google.script && google.script.url && google.script.url.getLocation) {
+      google.script.url.getLocation(function(loc) {
+        if (loc && loc.href && /script\.google\.com\/macros\/s\//.test(loc.href)) {
+          webAppBaseUrl = loc.href.split('?')[0].split('#')[0];
+        }
+      });
+    }
+
+    function normalizeText(value) {
+      return String(value || '').toLocaleLowerCase('vi')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function normalizeCompact(value) {
+      return normalizeText(value).replace(/\s+/g, '');
+    }
+
+    function normalizeWords(value) {
+      const cleaned = normalizeText(value);
+      return cleaned ? cleaned.split(' ') : [];
+    }
+
+    function priceNumber(value) {
+      const raw = String(value || '').trim().replace(/[xX*]/g, '0');
+      const n = Number(raw.replace(/[^0-9-]/g, ''));
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function formatPrice(value) {
+      if (value === null || value === undefined || String(value).trim() === '') {
+        return 'Liên hệ';
+      }
+
+      const raw = String(value).trim();
+
+      if (/[xX]/.test(raw) && /\d/.test(raw)) {
+        const token = raw.toUpperCase().replace(/[^0-9X]/g, '');
+        if (!token) return 'Liên hệ';
+        const formattedMasked = token.replace(/\B(?=(\d|X){3}(?!(\d|X)))/g, '.');
+        return formattedMasked + ' đ';
+      }
+
+      const cleaned = raw.replace(/[^\d-]/g, '');
+      const number = Number(cleaned);
+
+      if (!Number.isFinite(number) || number <= 0) return 'Liên hệ';
+      return number.toLocaleString('vi-VN') + ' đ';
+    }
+
+    function getCompatibleImageUrls(urlOrId, width) {
+      const original = String(urlOrId || '').trim();
+      if (!original) return [];
+
+      const targetWidth = width || 1200;
+      let fileId = '';
+
+      if (/^[a-zA-Z0-9_-]{10,}$/.test(original) && !/^https?:\/\//i.test(original)) {
+        fileId = original;
+      } else {
+        let match = original.match(/googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/i);
+        if (!match) match = original.match(/\/file\/d\/([a-zA-Z0-9_-]+)/i);
+        if (!match) match = original.match(/[?&]id=([a-zA-Z0-9_-]+)/i);
+        if (match) fileId = match[1];
+      }
+
+      if (!fileId) return [original];
+
+      const id = encodeURIComponent(fileId);
+      return Array.from(new Set([
+        'https://lh3.googleusercontent.com/d/' + id + '=w' + targetWidth,
+        'https://drive.google.com/thumbnail?id=' + id + '&sz=w' + targetWidth,
+        'https://drive.google.com/uc?export=view&id=' + id
+      ]));
+    }
+
+    function setCompatibleImage(img, urlOrId, onFinalError, width) {
+      const urls = getCompatibleImageUrls(urlOrId, width || 1200);
+      let index = 0;
+
+      if (!urls.length) {
+        if (typeof onFinalError === 'function') onFinalError();
+        return;
+      }
+
+      img.onerror = function() {
+        index += 1;
+        if (index < urls.length) {
+          img.src = urls[index];
+        } else {
+          img.onerror = null;
+          if (typeof onFinalError === 'function') onFinalError();
+        }
+      };
+      img.src = urls[0];
+    }
+
+    function setupBrandMedia() {
+      const heroUrl = String(HERO_CLOTHES_IMAGE_URL || '').trim();
+      const heroBox = document.querySelector('.hero-box');
+      const heroMediaBox = document.getElementById('heroMediaBox');
+      if (heroUrl && heroUrl.indexOf('THAY_BANG_LINK') === -1) {
+        const heroImg = document.getElementById('heroClothesImg');
+        setCompatibleImage(heroImg, heroUrl, function() {
+          heroMediaBox.style.display = 'none';
+          heroBox.style.gridTemplateColumns = '1fr';
+        }, 800);
+        heroImg.onload = function() {
+          heroMediaBox.style.display = 'block';
+        };
+      } else {
+        heroMediaBox.style.display = 'none';
+        heroBox.style.gridTemplateColumns = '1fr';
+      }
+    }
+
+    function applyStoreTheme(theme) {
+      if (!theme) return;
+      const root = document.documentElement;
+      if (theme.PRIMARY_COLOR) root.style.setProperty('--blue', theme.PRIMARY_COLOR);
+      if (theme.ACCENT_COLOR) root.style.setProperty('--red', theme.ACCENT_COLOR);
+      if (theme.BG_COLOR) {
+        root.style.setProperty('--page', theme.BG_COLOR);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', theme.BG_COLOR);
+      }
+      if (theme.HEADER_BG) root.style.setProperty('--header-bg', theme.HEADER_BG);
+      if (theme.HERO_BG) root.style.setProperty('--hero-bg', theme.HERO_BG);
+
+      const headerNote = document.querySelector('.header-note');
+      if (headerNote && theme.HEADER_NOTE) headerNote.textContent = theme.HEADER_NOTE;
+
+      const heroTitle = document.querySelector('.hero h1');
+      if (heroTitle && theme.HERO_TITLE) heroTitle.textContent = theme.HERO_TITLE;
+
+      const heroTag = document.querySelector('.hero-tag');
+      if (heroTag && theme.HERO_TAG) heroTag.textContent = theme.HERO_TAG;
+
+      if (theme.HERO_IMAGE_URL) {
+        const heroBox = document.querySelector('.hero-box');
+        const heroMediaBox = document.getElementById('heroMediaBox');
+        const heroImg = document.getElementById('heroClothesImg');
+        setCompatibleImage(heroImg, theme.HERO_IMAGE_URL, function() {}, 800);
+        heroImg.onload = function() {
+          heroMediaBox.style.display = 'block';
+          heroBox.style.gridTemplateColumns = '';
+        };
+      }
+
+      const canvas = document.getElementById('seasonalCanvas');
+      canvas.innerHTML = '';
+      const effect = String(theme.EFFECT || 'none').toLowerCase();
+      if (effect === 'none') return;
+
+      const maiVangSvg =
+        '<svg viewBox="0 0 64 64" width="1em" height="1em" style="display:block;filter:drop-shadow(0 2px 4px rgba(212,136,6,0.35));">' +
+          '<defs>' +
+            '<radialGradient id="maiGrad" cx="50%" cy="50%" r="50%">' +
+              '<stop offset="0%" stop-color="#ffe57f"/>' +
+              '<stop offset="65%" stop-color="#ffca28"/>' +
+              '<stop offset="100%" stop-color="#f59e0b"/>' +
+            '</radialGradient>' +
+          '</defs>' +
+          '<g fill="url(#maiGrad)">' +
+            '<ellipse cx="32" cy="14" rx="10" ry="12"/>' +
+            '<ellipse cx="32" cy="14" rx="10" ry="12" transform="rotate(72 32 32)"/>' +
+            '<ellipse cx="32" cy="14" rx="10" ry="12" transform="rotate(144 32 32)"/>' +
+            '<ellipse cx="32" cy="14" rx="10" ry="12" transform="rotate(216 32 32)"/>' +
+            '<ellipse cx="32" cy="14" rx="10" ry="12" transform="rotate(288 32 32)"/>' +
+          '</g>' +
+          '<circle cx="32" cy="32" r="5.5" fill="#d84315"/>' +
+          '<g stroke="#e65100" stroke-width="1.4" stroke-linecap="round">' +
+            '<line x1="32" y1="32" x2="32" y2="22"/><circle cx="32" cy="21" r="1.4" fill="#ffeb3b" stroke="none"/>' +
+            '<line x1="32" y1="32" x2="41" y2="29"/><circle cx="42" cy="29" r="1.4" fill="#ffeb3b" stroke="none"/>' +
+            '<line x1="32" y1="32" x2="38" y2="40"/><circle cx="38.5" cy="41" r="1.4" fill="#ffeb3b" stroke="none"/>' +
+            '<line x1="32" y1="32" x2="26" y2="40"/><circle cx="25.5" cy="41" r="1.4" fill="#ffeb3b" stroke="none"/>' +
+            '<line x1="32" y1="32" x2="23" y2="29"/><circle cx="22" cy="29" r="1.4" fill="#ffeb3b" stroke="none"/>' +
+          '</g>' +
+        '</svg>';
+
+      const symbolsMap = {
+        snow: ['❄️', '🎄', '❅'],
+        tet: [
+          { html: maiVangSvg, isMai: true },
+          { html: maiVangSvg, isMai: true },
+          { text: '🌸', isMai: false },
+          { html: maiVangSvg, isMai: true },
+          { html: maiVangSvg, isMai: true },
+          { text: '🌸', isMai: false }
+        ],
+        heart: ['❤️', '💋', '💖']
+      };
+      const symbols = symbolsMap[effect] || [];
+      if (!symbols.length) return;
+
+      const count = window.innerWidth < 600 ? 15 : 24;
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'seasonal-flake';
+        const item = symbols[i % symbols.length];
+
+        if (typeof item === 'object') {
+          if (item.html) {
+            flake.innerHTML = item.html;
+            flake.style.fontSize = (18 + Math.random() * 10) + 'px';
+          } else {
+            flake.textContent = item.text;
+            flake.style.fontSize = (13 + Math.random() * 6) + 'px';
+          }
+        } else {
+          flake.textContent = item;
+          if (effect === 'snow' && item !== '🎄') {
+            flake.style.color = '#7fb3d5';
+            flake.style.textShadow = '0 0 6px rgba(255,255,255,0.9)';
+          }
+          flake.style.fontSize = (13 + Math.random() * 9) + 'px';
+        }
+
+        flake.style.left = (Math.random() * 96 + 2) + '%';
+        flake.style.animationDuration = (6.5 + Math.random() * 6) + 's';
+        flake.style.animationDelay = (-Math.random() * 9) + 's';
+        canvas.appendChild(flake);
+      }
+
+      canvas.style.display = location.hash.match(/^#p=(.*)$/) ? 'none' : 'block';
+    }
+
+    function showGridMessage(message, isError) {
+      const grid = document.getElementById('productGrid');
+      const loadMoreWrap = document.getElementById('loadMoreWrap');
+      if (loadMoreWrap) loadMoreWrap.style.display = 'none';
+      grid.innerHTML = '';
+      const box = document.createElement('div');
+      box.className = isError ? 'message error' : 'message';
+      box.textContent = message;
+      grid.appendChild(box);
+    }
+
+    function backgroundRefreshProducts() {
+      if (typeof google === 'undefined' || !google.script || !google.script.run) return;
+
+      google.script.run
+        .withSuccessHandler(function(payload) {
+          if (payload && Array.isArray(payload.products)) {
+            products = unpackProducts(payload.products);
+            isProductsLoaded = true;
+            if (payload.theme) applyStoreTheme(payload.theme);
+            renderCategories();
+            if (!isDetailViewActive) renderProducts();
+          }
+        })
+        .getStorefrontData(false);
+    }
+
+    function matchesAllKeywords(product, rawKeyword) {
+      const words = normalizeWords(rawKeyword);
+      if (!words.length) return true;
+
+      const haystackText = normalizeText(
+        String(product.name || '') + ' ' + String(product.id || '') + ' ' + String(product.category || '')
+      );
+      const haystackCompact = normalizeCompact(
+        String(product.name || '') + ' ' + String(product.id || '') + ' ' + String(product.category || '')
+      );
+
+      const allWordsMatch = words.every(function(w) {
+        return haystackText.includes(w);
+      });
+      if (allWordsMatch) return true;
+
+      return haystackCompact.includes(words.join(''));
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function buildHighlightedNode(text, rawKeyword) {
+      const container = document.createElement('span');
+      const source = String(text || '');
+      const terms = String(rawKeyword || '').trim().split(/\s+/).filter(Boolean);
+      if (!terms.length) {
+        container.textContent = source;
+        return container;
+      }
+
+      const pattern = new RegExp('(' + terms.map(escapeRegExp).join('|') + ')', 'gi');
+      const parts = source.split(pattern);
+      parts.forEach(function(part) {
+        if (!part) return;
+        const isMatch = terms.some(function(t) {
+          return part.toLocaleLowerCase('vi') === t.toLocaleLowerCase('vi');
+        });
+        if (isMatch) {
+          const mark = document.createElement('mark');
+          mark.textContent = part;
+          container.appendChild(mark);
+        } else {
+          container.appendChild(document.createTextNode(part));
+        }
+      });
+      return container;
+    }
+
+    function updateSearchClearButton() {
+      const input = document.getElementById('search');
+      const clearBtn = document.getElementById('searchClearBtn');
+      clearBtn.classList.toggle('visible', Boolean(input.value.trim()));
+    }
+
+    function renderSearchSuggestions() {
+      const input = document.getElementById('search');
+      const box = document.getElementById('searchSuggestions');
+      const rawKeyword = input.value.trim();
+      const words = normalizeWords(rawKeyword);
+      const compactKeyword = words.join('');
+      activeSuggestionIndex = -1;
+
+      if (!words.length || !products.length) {
+        box.innerHTML = '';
+        box.classList.remove('open');
+        input.setAttribute('aria-expanded', 'false');
+        return;
+      }
+
+      const scored = [];
+      products.forEach(function(p) {
+        if (!matchesAllKeywords(p, rawKeyword)) return;
+
+        const nameNorm = normalizeText(p.name);
+        const idCompact = normalizeCompact(p.id);
+        let score = 50;
+
+        if (idCompact === compactKeyword) score += 120;
+        else if (idCompact.startsWith(compactKeyword)) score += 95;
+        else if (idCompact.includes(compactKeyword)) score += 70;
+
+        if (nameNorm.startsWith(words[0])) score += 40;
+        scored.push({ product: p, score: score });
+      });
+
+      scored.sort(function(a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        return String(a.product.name || '').localeCompare(String(b.product.name || ''), 'vi');
+      });
+
+      const matches = scored.slice(0, 8).map(function(item) { return item.product; });
+      box.innerHTML = '';
+
+      if (!matches.length) {
+        box.classList.remove('open');
+        input.setAttribute('aria-expanded', 'false');
+        return;
+      }
+
+      matches.forEach(function(p) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'suggestion-item';
+        btn.setAttribute('role', 'option');
+
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2.2');
+        svg.setAttribute('class', 'suggestion-icon');
+        svg.innerHTML = '<circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line>';
+        btn.appendChild(svg);
+
+        if (p.images && p.images.length) {
+          const thumb = document.createElement('img');
+          thumb.className = 'suggestion-thumb';
+          thumb.alt = '';
+          setCompatibleImage(thumb, p.images[0], function() { thumb.style.display = 'none'; }, 120);
+          btn.appendChild(thumb);
+        }
+
+        const textWrap = document.createElement('div');
+        textWrap.className = 'suggestion-text';
+        textWrap.appendChild(buildHighlightedNode(p.name || '', rawKeyword));
+        btn.appendChild(textWrap);
+
+        const meta = document.createElement('span');
+        meta.className = 'suggestion-meta';
+        meta.textContent = (p.id ? '[' + p.id + '] ' : '') + formatPrice(p.price);
+        btn.appendChild(meta);
+
+        btn.addEventListener('mousedown', function(e) {
+          e.preventDefault();
+          input.value = p.name || '';
+          updateSearchClearButton();
+          hideSearchSuggestions();
+          syncHomeFilterToHash();
+          renderProducts();
+        });
+
+        box.appendChild(btn);
+      });
+
+      box.classList.add('open');
+      input.setAttribute('aria-expanded', 'true');
+    }
+
+    function hideSearchSuggestions() {
+      const input = document.getElementById('search');
+      const box = document.getElementById('searchSuggestions');
+      box.classList.remove('open');
+      input.setAttribute('aria-expanded', 'false');
+      activeSuggestionIndex = -1;
+    }
+
+    function syncHomeFilterToHash() {
+      if (isDetailViewActive) return;
+      const q = document.getElementById('search').value.trim();
+      const params = [];
+      if (selectedCategory) params.push('cat=' + encodeURIComponent(selectedCategory));
+      if (q) params.push('q=' + encodeURIComponent(q));
+
+      const nextHash = params.length ? ('#' + params.join('&')) : '';
+      if (window.location.hash !== nextHash) {
+        if (nextHash) {
+          history.replaceState(null, '', nextHash);
+        } else {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      }
+    }
+
+    function applyFilterStateFromHash() {
+      const hash = window.location.hash || '';
+      if (hash.startsWith('#p=')) return;
+
+      const raw = hash.replace(/^#/, '');
+      const queryMap = {};
+      raw.split('&').forEach(function(pair) {
+        const eqIdx = pair.indexOf('=');
+        if (eqIdx > 0) {
+          const k = pair.slice(0, eqIdx);
+          const v = decodeURIComponent(pair.slice(eqIdx + 1));
+          queryMap[k] = v;
+        }
+      });
+
+      selectedCategory = queryMap.cat || '';
+      const searchInput = document.getElementById('search');
+      if (searchInput.value !== (queryMap.q || '')) {
+        searchInput.value = queryMap.q || '';
+      }
+      updateSearchClearButton();
+    }
+
+    function renderCategories() {
+      const list = document.getElementById('categoryList');
+      const categories = Array.from(new Set(
+        products.map(function(p) { return String(p.category || '').trim(); }).filter(Boolean)
+      )).sort(function(a, b) { return a.localeCompare(b, 'vi'); });
+
+      list.innerHTML = '';
+      const allCategories = [{ name: '', label: 'Tất cả' }].concat(
+        categories.map(function(category) {
+          return { name: category, label: category };
+        })
+      );
+
+      allCategories.forEach(function(item) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'category-chip' + (selectedCategory === item.name ? ' active' : '');
+        button.dataset.category = item.name;
+        button.setAttribute('aria-pressed', selectedCategory === item.name ? 'true' : 'false');
+
+        const label = document.createElement('span');
+        label.className = 'category-name';
+        label.textContent = item.label;
+        button.appendChild(label);
+        button.addEventListener('click', function() {
+          selectedCategory = item.name;
+          syncHomeFilterToHash();
+          renderCategories();
+          renderProducts();
+          button.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        });
+        list.appendChild(button);
+      });
+    }
+
+    function compareProductIdDesc(a, b) {
+      return String(b.id || '').localeCompare(String(a.id || ''), 'vi', {
+        numeric: true,
+        sensitivity: 'base'
+      });
+    }
+
+    function createProductCardElement(p, delayIndex) {
+      const card = document.createElement('a');
+      card.className = 'product-card motion-in';
+      card.style.animationDelay = (Math.min(delayIndex, 12) * 30) + 'ms';
+      card.href = '#p=' + encodeURIComponent(p.id);
+      card.addEventListener('click', function(event) {
+        event.preventDefault();
+        if (!isDetailViewActive) {
+          lastHomeScrollY = window.scrollY || window.pageYOffset || 0;
+          detailHistoryStack = [];
+        } else {
+          const currentMatch = location.hash.match(/^#p=(.*)$/);
+          if (currentMatch) {
+            const currentId = decodeURIComponent(currentMatch[1]);
+            if (currentId && currentId !== String(p.id)) {
+              detailHistoryStack.push(currentId);
+            }
+          }
+        }
+        const nextHash = '#p=' + encodeURIComponent(p.id);
+        if (window.location.hash === nextHash) renderRoute();
+        else window.location.hash = nextHash;
+      });
+
+      const imageUrl = p.images && p.images.length ? p.images[0] : '';
+      const imageWrap = document.createElement('div');
+      imageWrap.className = 'product-image-wrap';
+      if (imageUrl) {
+        const img = document.createElement('img');
+        img.className = 'product-image';
+        img.alt = p.name || 'Sản phẩm';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        setCompatibleImage(img, imageUrl, function() {
+          const placeholder = document.createElement('div');
+          placeholder.className = 'no-image';
+          placeholder.textContent = 'Không tải được hình ảnh';
+          img.replaceWith(placeholder);
+        }, 500);
+        imageWrap.appendChild(img);
+      } else {
+        const placeholder = document.createElement('div');
+        placeholder.className = 'no-image';
+        placeholder.textContent = 'Chưa có hình ảnh';
+        imageWrap.appendChild(placeholder);
+      }
+      card.appendChild(imageWrap);
+
+      const info = document.createElement('div');
+      info.className = 'product-info';
+      const cat = document.createElement('div');
+      cat.className = 'product-category';
+      cat.textContent = p.category || '';
+      const name = document.createElement('h3');
+      name.className = 'product-name';
+      name.textContent = p.name || '';
+      const price = document.createElement('div');
+      price.className = 'product-price';
+      price.textContent = formatPrice(p.price);
+      info.appendChild(cat);
+      info.appendChild(name);
+      info.appendChild(price);
+      card.appendChild(info);
+      return card;
+    }
+
+    function appendNextProductBatch() {
+      const grid = document.getElementById('productGrid');
+      const loadMoreWrap = document.getElementById('loadMoreWrap');
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+      if (renderedCount >= currentFilteredProducts.length) {
+        loadMoreWrap.style.display = 'none';
+        return;
+      }
+
+      const nextSlice = currentFilteredProducts.slice(renderedCount, renderedCount + PAGE_BATCH_SIZE);
+      const fragment = document.createDocumentFragment();
+      nextSlice.forEach(function(p, idx) {
+        fragment.appendChild(createProductCardElement(p, idx));
+      });
+      grid.appendChild(fragment);
+      renderedCount += nextSlice.length;
+
+      const remaining = currentFilteredProducts.length - renderedCount;
+      if (remaining > 0) {
+        loadMoreWrap.style.display = 'block';
+        loadMoreBtn.textContent = 'Xem thêm (' + remaining + ' sản phẩm)';
+      } else {
+        loadMoreWrap.style.display = 'none';
+      }
+    }
+
+    function renderProducts() {
+      const rawKeyword = document.getElementById('search').value.trim();
+      const sort = document.getElementById('sortProducts').value;
+      const grid = document.getElementById('productGrid');
+      const title = document.getElementById('productSectionTitle');
+
+      let filtered = products.filter(function(p) {
+        return matchesAllKeywords(p, rawKeyword) &&
+               (!selectedCategory || String(p.category || '').trim() === selectedCategory);
+      });
+
+      if (sort === 'priceAsc') {
+        filtered.sort(function(a, b) { return priceNumber(a.price) - priceNumber(b.price); });
+      } else if (sort === 'priceDesc') {
+        filtered.sort(function(a, b) { return priceNumber(b.price) - priceNumber(a.price); });
+      } else if (selectedCategory) {
+        filtered.sort(compareProductIdDesc);
+      }
+
+      currentFilteredProducts = filtered;
+      renderedCount = 0;
+
+      title.textContent = selectedCategory ? selectedCategory : 'Sản phẩm nổi bật';
+      document.getElementById('resultCount').textContent = filtered.length + ' sản phẩm';
+      grid.innerHTML = '';
+
+      if (!products.length) {
+        showGridMessage(
+          'Chưa có sản phẩm đang hiển thị. Hãy kiểm tra dữ liệu trong Sheet Products và cột Status (Active).',
+          false
+        );
+        return;
+      }
+
+      if (!filtered.length) {
+        showGridMessage('Không tìm thấy sản phẩm phù hợp.', false);
+        return;
+      }
+
+      appendNextProductBatch();
+    }
+
+    function getFacebookProfileUrl() {
+      const url = String(FACEBOOK_PROFILE_URL || '').trim();
+      if (!/^https:\/\/www\.facebook\.com\//i.test(url) ||
+          url.indexOf('THAY_BANG_LINK_FACEBOOK_CA_NHAN') !== -1) return '';
+      return url;
+    }
+
+    function setupFloatingContact() {
+      const button = document.getElementById('floatingContact');
+      const url = getFacebookProfileUrl();
+      const footerLink = document.getElementById('footerFacebookLink');
+      const igLink = document.getElementById('footerInstagramLink');
+      if (igLink && INSTAGRAM_PROFILE_URL) igLink.href = INSTAGRAM_PROFILE_URL;
+      if (footerLink && url) footerLink.href = url;
+      if (url) {
+        button.href = url;
+        button.target = '_blank';
+      } else {
+        button.href = '#';
+        button.addEventListener('click', function(event) {
+          event.preventDefault();
+          alert('Chưa cấu hình đường dẫn Facebook. Hãy nhập URL trang cá nhân tại FACEBOOK_PROFILE_URL trong Index.html.');
+        });
+      }
+    }
+
+    function renderDetail(id) {
+      const p = products.find(function(item) {
+        return String(item.id) === String(id);
+      });
+
+      const target = document.getElementById('detailContent');
+      target.innerHTML = '';
+
+      if (!p) {
+        const message = document.createElement('div');
+        message.className = 'message';
+        message.textContent = 'Không tìm thấy sản phẩm. Có thể sản phẩm đã bị ẩn hoặc mã sản phẩm không đúng.';
+        target.appendChild(message);
+        return;
+      }
+
+      const layout = document.createElement('div');
+      layout.className = 'detail-layout';
+
+      const left = document.createElement('div');
+      const right = document.createElement('div');
+
+      const images = Array.isArray(p.images) ? p.images : [];
+      let currentDetailImgIndex = 0;
+
+      const mainWrap = document.createElement('div');
+      mainWrap.className = 'main-image-wrap';
+
+      const mainImage = document.createElement('img');
+      mainImage.className = 'main-image';
+      mainImage.alt = p.name || 'Sản phẩm';
+
+      const album = document.createElement('div');
+      album.className = 'album';
+
+      const dotsWrap = document.createElement('div');
+      dotsWrap.className = 'detail-dots';
+      if (images.length > 1) {
+        images.forEach(function(_, i) {
+          const dot = document.createElement('span');
+          dot.className = 'detail-dot' + (i === 0 ? ' active' : '');
+          dotsWrap.appendChild(dot);
+        });
+      }
+
+      function selectDetailImage(idx, direction) {
+        if (!images.length) return;
+        const nextIdx = (idx + images.length) % images.length;
+        if (nextIdx === currentDetailImgIndex && direction) return;
+
+        if (direction) {
+          mainImage.style.opacity = '0.45';
+          mainImage.style.transform = 'translateX(' + (direction > 0 ? '-18px' : '18px') + ')';
+        }
+
+        currentDetailImgIndex = nextIdx;
+        window.setTimeout(function() {
+          setCompatibleImage(mainImage, images[currentDetailImgIndex], function() {
+            mainImage.style.display = 'none';
+          }, 1200);
+          mainImage.style.display = 'block';
+          mainImage.style.transform = 'translateX(0)';
+          mainImage.style.opacity = '1';
+        }, direction ? 90 : 0);
+
+        album.querySelectorAll('.album-thumb').forEach(function(item, i) {
+          item.classList.toggle('selected', i === currentDetailImgIndex);
+        });
+        dotsWrap.querySelectorAll('.detail-dot').forEach(function(dot, i) {
+          dot.classList.toggle('active', i === currentDetailImgIndex);
+        });
+      }
+
+      if (images.length) {
+        setCompatibleImage(mainImage, images[0], function() {
+          mainImage.style.display = 'none';
+        }, 1200);
+        mainWrap.appendChild(mainImage);
+        if (images.length > 1) mainWrap.appendChild(dotsWrap);
+
+        // Hỗ trợ vuốt trái/phải đổi ảnh trên điện thoại (không zoom ở ngoài)
+        let touchStartX = 0;
+        let touchDeltaX = 0;
+        let isSwiping = false;
+
+        mainWrap.addEventListener('touchstart', function(e) {
+          if (e.touches && e.touches.length === 1) {
+            touchStartX = e.touches[0].clientX;
+            touchDeltaX = 0;
+            isSwiping = true;
+            mainImage.style.transition = 'none';
+          }
+        }, { passive: true });
+
+        mainWrap.addEventListener('touchmove', function(e) {
+          if (!isSwiping || !e.touches || e.touches.length !== 1 || images.length <= 1) return;
+          touchDeltaX = e.touches[0].clientX - touchStartX;
+          mainImage.style.transform = 'translateX(' + (touchDeltaX * 0.45) + 'px)';
+        }, { passive: true });
+
+        mainWrap.addEventListener('touchend', function() {
+          if (!isSwiping) return;
+          isSwiping = false;
+          mainImage.style.transition = 'transform .28s cubic-bezier(.22,.61,.36,1), opacity .22s ease';
+          if (images.length > 1 && Math.abs(touchDeltaX) > 42) {
+            selectDetailImage(
+              touchDeltaX < 0 ? currentDetailImgIndex + 1 : currentDetailImgIndex - 1,
+              touchDeltaX < 0 ? 1 : -1
+            );
+          } else {
+            mainImage.style.transform = 'translateX(0)';
+          }
+        });
+      } else {
+        const placeholder = document.createElement('div');
+        placeholder.className = 'no-image';
+        placeholder.textContent = 'Chưa có hình ảnh';
+        mainWrap.appendChild(placeholder);
+      }
+
+      // Click trực tiếp vào ảnh để mở chế độ xem toàn màn hình & zoom
+      mainImage.addEventListener('click', function() {
+        if (images.length) {
+          openImageViewer(images, currentDetailImgIndex);
+        }
+      });
+
+      left.appendChild(mainWrap);
+
+      images.forEach(function(url, index) {
+        const thumb = document.createElement('img');
+        thumb.className = 'album-thumb' + (index === 0 ? ' selected' : '');
+        thumb.alt = (p.name || 'Sản phẩm') + ' - ảnh ' + (index + 1);
+        thumb.loading = 'lazy';
+        thumb.decoding = 'async';
+        setCompatibleImage(thumb, url, function() {
+          thumb.style.display = 'none';
+        }, 200);
+
+        thumb.addEventListener('click', function() {
+          selectDetailImage(index, index > currentDetailImgIndex ? 1 : -1);
+        });
+
+        album.appendChild(thumb);
+      });
+
+      left.appendChild(album);
+
+      const category = document.createElement('div');
+      category.className = 'detail-category';
+      category.textContent = p.category || '';
+
+      const name = document.createElement('h1');
+      name.className = 'detail-name';
+      name.textContent = p.name || '';
+
+      const price = document.createElement('div');
+      price.className = 'detail-price';
+      price.textContent = formatPrice(p.price);
+
+      const code = document.createElement('div');
+      code.className = 'product-code';
+      code.textContent = 'Mã sản phẩm: ' + (p.id || '');
+
+      const separator = document.createElement('hr');
+      separator.style.cssText = 'border:0;border-top:1px solid #eee;margin:18px 0;';
+
+      const heading = document.createElement('h3');
+      heading.textContent = 'Thông tin sản phẩm';
+
+      const description = document.createElement('div');
+      description.className = 'description';
+      description.textContent = p.description || 'Vui lòng liên hệ để biết thêm thông tin.';
+
+      right.appendChild(category);
+      right.appendChild(name);
+      right.appendChild(price);
+      right.appendChild(code);
+      right.appendChild(separator);
+      right.appendChild(heading);
+      right.appendChild(description);
+
+      const messengerUrl = getFacebookProfileUrl();
+      const messenger = document.createElement('a');
+      messenger.className = 'messenger-btn';
+      messenger.textContent = 'Liên hệ Facebook - Tư vấn & Đặt hàng';
+
+      if (messengerUrl) {
+        messenger.href = messengerUrl;
+        messenger.target = '_blank';
+        messenger.rel = 'noopener noreferrer';
+      } else {
+        messenger.href = '#';
+        messenger.addEventListener('click', function(event) {
+          event.preventDefault();
+          alert('Chưa cấu hình đường dẫn Facebook. Hãy thay FACEBOOK_PROFILE_URL bằng URL trang cá nhân trong Index.html.');
+        });
+      }
+
+      right.appendChild(messenger);
+
+      const note = document.createElement('div');
+      note.className = 'messenger-note';
+      note.textContent = 'Mở trang cá nhân Facebook để được tư vấn và đặt hàng.';
+      right.appendChild(note);
+
+      const actions = document.createElement('div');
+      actions.className = 'detail-actions';
+      const share = document.createElement('button');
+      share.type = 'button';
+      share.className = 'share-btn';
+      share.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg><span>Chia sẻ sản phẩm</span>';
+      share.addEventListener('click', function() { shareProduct(p); });
+      actions.appendChild(share);
+      right.appendChild(actions);
+
+      layout.appendChild(left);
+      layout.appendChild(right);
+      target.appendChild(layout);
+      renderRelatedProducts(p, target);
+    }
+
+    function computeNameSimilarity(targetWords, targetBigrams, candidateName, sameCategory) {
+      const candWords = normalizeWords(candidateName);
+      if (!candWords.length) return 0;
+
+      const targetSet = new Set(targetWords);
+      const candSet = new Set(candWords);
+      let commonWords = 0;
+      targetSet.forEach(function(w) {
+        if (candSet.has(w)) commonWords += 1;
+      });
+
+      const unionSize = new Set(targetWords.concat(candWords)).size || 1;
+      let score = (commonWords / unionSize) * 70 + commonWords * 12;
+
+      if (targetBigrams.size > 0 && candWords.length > 1) {
+        let bigramHits = 0;
+        for (let i = 0; i < candWords.length - 1; i++) {
+          const bg = candWords[i] + ' ' + candWords[i + 1];
+          if (targetBigrams.has(bg)) bigramHits += 1;
+        }
+        score += bigramHits * 25;
+      }
+
+      if (sameCategory) score += 8;
+      return score;
+    }
+
+    function renderRelatedProducts(currentProduct, target) {
+      const currentCategory = String(currentProduct.category || '').trim();
+      if (!currentCategory) return;
+
+      const targetWords = normalizeWords(currentProduct.name || '');
+      const targetBigrams = new Set();
+      for (let i = 0; i < targetWords.length - 1; i++) {
+        targetBigrams.add(targetWords[i] + ' ' + targetWords[i + 1]);
+      }
+
+      const candidates = products
+        .filter(function(item) {
+          return String(item.id) !== String(currentProduct.id) &&
+                 String(item.category || '').trim() === currentCategory;
+        })
+        .map(function(item) {
+          return {
+            product: item,
+            score: computeNameSimilarity(targetWords, targetBigrams, item.name || '', true)
+          };
+        });
+
+      candidates.sort(function(a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        return String(a.product.name || '').localeCompare(String(b.product.name || ''), 'vi');
+      });
+
+      const related = candidates.slice(0, 10).map(function(entry) { return entry.product; });
+      if (!related.length) return;
+
+      const section = document.createElement('section');
+      section.className = 'related-section';
+      const heading = document.createElement('h2');
+      heading.className = 'related-heading';
+      heading.textContent = 'Sản phẩm liên quan';
+      section.appendChild(heading);
+      const grid = document.createElement('div');
+      grid.className = 'related-grid';
+
+      related.forEach(function(item, idx) {
+        grid.appendChild(createProductCardElement(item, idx));
+      });
+      section.appendChild(grid);
+      target.appendChild(section);
+    }
+
+    function applyViewerTransform(animated) {
+      const image = document.getElementById('viewerImage');
+      image.style.transition = animated
+        ? 'transform .22s cubic-bezier(.22,.61,.36,1), opacity .18s ease'
+        : 'none';
+      image.style.transform = 'translate3d(' + viewerPosX + 'px, ' + viewerPosY + 'px, 0) scale(' + viewerScale + ')';
+    }
+
+    function renderViewerSlide(direction) {
+      if (!viewerImages.length) return;
+      viewerScale = 1;
+      viewerPosX = 0;
+      viewerPosY = 0;
+
+      const image = document.getElementById('viewerImage');
+      const counter = document.getElementById('viewerCounter');
+      const dots = document.getElementById('viewerDots');
+
+      if (direction) {
+        image.style.opacity = '0.35';
+        image.style.transform = 'translate3d(' + (direction > 0 ? '-36px' : '36px') + ', 0, 0) scale(1)';
+      }
+
+      window.setTimeout(function() {
+        setCompatibleImage(image, viewerImages[viewerIndex], function() {
+          image.alt = 'Không tải được ảnh.';
+        }, 1200);
+        image.style.opacity = '1';
+        applyViewerTransform(true);
+      }, direction ? 80 : 0);
+
+      counter.textContent = (viewerIndex + 1) + ' / ' + viewerImages.length;
+      dots.innerHTML = '';
+      if (viewerImages.length > 1) {
+        viewerImages.forEach(function(_, i) {
+          const d = document.createElement('span');
+          d.className = 'viewer-dot' + (i === viewerIndex ? ' active' : '');
+          dots.appendChild(d);
+        });
+      }
+    }
+
+    function openImageViewer(imagesOrUrl, startIndex) {
+      viewerImages = Array.isArray(imagesOrUrl) ? imagesOrUrl.slice() : [imagesOrUrl];
+      viewerIndex = Math.max(0, Math.min(viewerImages.length - 1, Number(startIndex) || 0));
+      renderViewerSlide(0);
+
+      const viewer = document.getElementById('imageViewer');
+      viewer.classList.add('open');
+      viewer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function navigateViewer(step) {
+      if (viewerImages.length <= 1) return;
+      viewerIndex = (viewerIndex + step + viewerImages.length) % viewerImages.length;
+      renderViewerSlide(step);
+    }
+
+    function closeImageViewer() {
+      const viewer = document.getElementById('imageViewer');
+      viewer.classList.remove('open');
+      viewer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    function getShareableProductUrl(product) {
+      let baseUrl = webAppBaseUrl;
+
+      if (!baseUrl || !/^https?:\/\//i.test(baseUrl)) {
+        const referrer = document.referrer || '';
+        if (/script\.google\.com\/macros\/s\//.test(referrer)) {
+          baseUrl = referrer.split('?')[0].split('#')[0];
+        } else {
+          baseUrl = window.location.href.split('?')[0].split('#')[0];
+        }
+      }
+
+      return baseUrl + '?p=' + encodeURIComponent(product.id);
+    }
+
+    function fallbackExecCopy(text) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '0';
+        textarea.style.left = '0';
+        textarea.style.width = '2em';
+        textarea.style.height = '2em';
+        textarea.style.opacity = '0.01';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+        const ok = document.execCommand('copy');
+        textarea.remove();
+        return Boolean(ok);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function copyTextSafely(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {}
+      }
+      return fallbackExecCopy(text);
+    }
+
+    async function shareProduct(product) {
+      currentShareProduct = product;
+      const shareUrl = getShareableProductUrl(product);
+      const modal = document.getElementById('shareModal');
+      const input = document.getElementById('shareLinkInput');
+      const status = document.getElementById('shareModalStatus');
+      const copyBtn = document.getElementById('shareCopyBtn');
+      const fbBtn = document.getElementById('shareFacebookBtn');
+
+      input.value = shareUrl;
+      fbBtn.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl);
+
+      const copied = await copyTextSafely(shareUrl);
+      if (copied) {
+        status.textContent = '✓ Đã tự động sao chép liên kết sản phẩm! Bạn có thể dán ngay để gửi cho khách:';
+        copyBtn.textContent = 'Đã sao chép ✓';
+      } else {
+        status.textContent = 'Chạm nút Sao chép bên dưới để lấy đường dẫn gửi cho khách:';
+        copyBtn.textContent = 'Sao chép';
+      }
+
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      window.setTimeout(function() {
+        input.focus();
+        input.select();
+      }, 60);
+    }
+
+    function goBackToPreviousView() {
+      if (detailHistoryStack.length > 0) {
+        const prevProductId = detailHistoryStack.pop();
+        window.location.hash = '#p=' + encodeURIComponent(prevProductId);
+        return;
+      }
+
+      const params = [];
+      const q = document.getElementById('search').value.trim();
+      if (selectedCategory) params.push('cat=' + encodeURIComponent(selectedCategory));
+      if (q) params.push('q=' + encodeURIComponent(q));
+
+      if (params.length) {
+        window.location.hash = '#' + params.join('&');
+      } else {
+        history.pushState(null, '', window.location.pathname + window.location.search);
+        renderRoute();
+      }
+    }
+
+    function renderRoute() {
+      const home = document.getElementById('home');
+      const detail = document.getElementById('detail');
+      const hero = document.getElementById('hero');
+      const seasonalCanvas = document.getElementById('seasonalCanvas');
+      const match = location.hash.match(/^#p=(.*)$/);
+
+      if (match) {
+        isDetailViewActive = true;
+        const id = decodeURIComponent(match[1]);
+        home.style.display = 'none';
+        hero.style.display = 'none';
+        if (seasonalCanvas) seasonalCanvas.style.display = 'none';
+        detail.style.display = 'block';
+        detail.classList.remove('page-enter');
+        void detail.offsetWidth;
+        detail.classList.add('page-enter');
+        renderDetail(id);
+        window.scrollTo(0, 0);
+      } else {
+        const wasInDetail = isDetailViewActive;
+        isDetailViewActive = false;
+        detailHistoryStack = [];
+        applyFilterStateFromHash();
+        renderCategories();
+        renderProducts();
+
+        home.style.display = 'block';
+        hero.style.display = 'block';
+        if (seasonalCanvas) seasonalCanvas.style.display = 'block';
+        detail.style.display = 'none';
+        home.classList.remove('page-enter');
+        void home.offsetWidth;
+        home.classList.add('page-enter');
+
+        if (wasInDetail) {
+          window.requestAnimationFrame(function() {
+            window.scrollTo(0, lastHomeScrollY);
+          });
+        }
+      }
+    }
+
+    applyStoreTheme(INITIAL_THEME);
+    setupBrandMedia();
+    setupFloatingContact();
+
+    document.querySelector('.logo').addEventListener('click', function(event) {
+      event.preventDefault();
+      selectedCategory = '';
+      lastHomeScrollY = 0;
+      detailHistoryStack = [];
+      const searchInput = document.getElementById('search');
+      searchInput.value = '';
+      updateSearchClearButton();
+      hideSearchSuggestions();
+      history.pushState(null, '', window.location.pathname + window.location.search);
+      renderRoute();
+      window.scrollTo(0, 0);
+    });
+
+    document.querySelector('.back-btn').addEventListener('click', function(event) {
+      event.preventDefault();
+      goBackToPreviousView();
+    });
+
+    const loadMoreWrap = document.getElementById('loadMoreWrap');
+    document.getElementById('loadMoreBtn').addEventListener('click', appendNextProductBatch);
+
+    if ('IntersectionObserver' in window) {
+      const scrollObserver = new IntersectionObserver(function(entries) {
+        if (entries[0].isIntersecting && isProductsLoaded) {
+          appendNextProductBatch();
+        }
+      }, { rootMargin: '250px' });
+      scrollObserver.observe(loadMoreWrap);
+    }
+
+    const searchInput = document.getElementById('search');
+    const searchClearBtn = document.getElementById('searchClearBtn');
+
+    searchInput.addEventListener('input', function() {
+      updateSearchClearButton();
+      renderSearchSuggestions();
+      syncHomeFilterToHash();
+      renderProducts();
+    });
+
+    searchClearBtn.addEventListener('click', function() {
+      searchInput.value = '';
+      updateSearchClearButton();
+      hideSearchSuggestions();
+      syncHomeFilterToHash();
+      renderProducts();
+      searchInput.focus();
+    });
+
+    searchInput.addEventListener('focus', function() {
+      if (searchInput.value.trim()) renderSearchSuggestions();
+    });
+
+    searchInput.addEventListener('keydown', function(event) {
+      const box = document.getElementById('searchSuggestions');
+      if (!box.classList.contains('open')) return;
+      const items = box.querySelectorAll('.suggestion-item');
+      if (!items.length) return;
+
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        activeSuggestionIndex = (activeSuggestionIndex + 1) % items.length;
+        items.forEach(function(el, i) { el.classList.toggle('active', i === activeSuggestionIndex); });
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        activeSuggestionIndex = (activeSuggestionIndex - 1 + items.length) % items.length;
+        items.forEach(function(el, i) { el.classList.toggle('active', i === activeSuggestionIndex); });
+      } else if (event.key === 'Enter' && activeSuggestionIndex >= 0) {
+        event.preventDefault();
+        items[activeSuggestionIndex].dispatchEvent(new MouseEvent('mousedown'));
+      } else if (event.key === 'Escape') {
+        hideSearchSuggestions();
+      }
+    });
+
+    document.addEventListener('click', function(event) {
+      const wrap = document.getElementById('searchWrap');
+      if (wrap && !wrap.contains(event.target)) {
+        hideSearchSuggestions();
+      }
+    });
+
+    document.getElementById('sortProducts').addEventListener('change', renderProducts);
+
+    const imageViewer = document.getElementById('imageViewer');
+    const viewerStage = document.getElementById('viewerStage');
+    const viewerImgEl = document.getElementById('viewerImage');
+
+    document.getElementById('viewerClose').addEventListener('click', closeImageViewer);
+
+    // Bấm vào khoảng trống nền đen bên ngoài bức ảnh để thoát trình xem ảnh
+    imageViewer.addEventListener('click', function(event) {
+      if (event.target === imageViewer || event.target === viewerStage || event.target.id === 'viewerDots') {
+        closeImageViewer();
+      }
+    });
+
+    let touchMode = '';
+    let startX = 0, startY = 0;
+    let basePosX = 0, basePosY = 0;
+    let initialPinchDist = 0, baseScale = 1;
+    let lastTapTime = 0;
+
+    function getTouchDistance(touches) {
+      const dx = touches[0].clientX - touches[1].clientX;
+      const dy = touches[0].clientY - touches[1].clientY;
+      return Math.hypot(dx, dy);
+    }
+
+    viewerStage.addEventListener('touchstart', function(e) {
+      if (e.touches.length === 2) {
+        touchMode = 'pinch';
+        initialPinchDist = getTouchDistance(e.touches);
+        baseScale = viewerScale;
+      } else if (e.touches.length === 1) {
+        const now = Date.now();
+        if (now - lastTapTime < 280) {
+          viewerScale = viewerScale > 1.1 ? 1 : 2.2;
+          viewerPosX = 0;
+          viewerPosY = 0;
+          applyViewerTransform(true);
+          lastTapTime = 0;
+          touchMode = '';
+          return;
+        }
+        lastTapTime = now;
+
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        basePosX = viewerPosX;
+        basePosY = viewerPosY;
+        touchMode = viewerScale > 1.05 ? 'pan' : 'swipe';
+      }
+    }, { passive: true });
+
+    viewerStage.addEventListener('touchmove', function(e) {
+      if (touchMode === 'pinch' && e.touches.length === 2) {
+        const dist = getTouchDistance(e.touches);
+        viewerScale = Math.max(1, Math.min(4, baseScale * (dist / initialPinchDist)));
+        if (viewerScale === 1) { viewerPosX = 0; viewerPosY = 0; }
+        applyViewerTransform(false);
+      } else if (touchMode === 'pan' && e.touches.length === 1) {
+        viewerPosX = basePosX + (e.touches[0].clientX - startX);
+        viewerPosY = basePosY + (e.touches[0].clientY - startY);
+        applyViewerTransform(false);
+      } else if (touchMode === 'swipe' && e.touches.length === 1 && viewerImages.length > 1) {
+        viewerPosX = (e.touches[0].clientX - startX) * 0.6;
+        applyViewerTransform(false);
+      }
+    }, { passive: true });
+
+    viewerStage.addEventListener('touchend', function(e) {
+      if (touchMode === 'swipe') {
+        if (viewerImages.length > 1 && Math.abs(viewerPosX) > 36) {
+          const step = viewerPosX < 0 ? 1 : -1;
+          viewerPosX = 0;
+          navigateViewer(step);
+        } else {
+          viewerPosX = 0;
+          applyViewerTransform(true);
+        }
+      }
+      if (e.touches.length === 0) touchMode = '';
+    });
+
+    // Zoom bằng con lăn chuột hoặc click đúp trên máy tính khi đang ở trong trình xem ảnh
+    viewerStage.addEventListener('wheel', function(e) {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.25 : -0.25;
+      viewerScale = Math.max(1, Math.min(4, viewerScale + delta));
+      if (viewerScale === 1) { viewerPosX = 0; viewerPosY = 0; }
+      applyViewerTransform(true);
+    }, { passive: false });
+
+    viewerImgEl.addEventListener('dblclick', function(e) {
+      e.stopPropagation();
+      viewerScale = viewerScale > 1.1 ? 1 : 2.2;
+      viewerPosX = 0;
+      viewerPosY = 0;
+      applyViewerTransform(true);
+    });
+
+    document.getElementById('shareCopyBtn').addEventListener('click', async function() {
+      const input = document.getElementById('shareLinkInput');
+      const ok = await copyTextSafely(input.value);
+      input.focus();
+      input.select();
+      if (ok) {
+        this.textContent = 'Đã sao chép ✓';
+        document.getElementById('shareModalStatus').textContent = '✓ Liên kết đã được sao chép vào bộ nhớ tạm!';
+      }
+    });
+
+    document.getElementById('shareNativeBtn').addEventListener('click', async function() {
+      const input = document.getElementById('shareLinkInput');
+      const shareUrl = input.value;
+      const title = currentShareProduct ? (currentShareProduct.name || 'CHANYY.order') : 'CHANYY.order';
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: title, text: title, url: shareUrl });
+        } catch (err) {}
+      } else {
+        await copyTextSafely(shareUrl);
+        document.getElementById('shareModalStatus').textContent = '✓ Trình duyệt này không hỗ trợ menu chia sẻ hệ thống, đã tự động sao chép link cho bạn!';
+      }
+    });
+
+    document.getElementById('shareCloseBtn').addEventListener('click', function() {
+      document.getElementById('shareModal').classList.remove('open');
+      document.getElementById('shareModal').setAttribute('aria-hidden', 'true');
+    });
+    document.getElementById('shareModal').addEventListener('click', function(event) {
+      if (event.target.id === 'shareModal') {
+        this.classList.remove('open');
+        this.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    document.addEventListener('keydown', function(event) {
+      const viewerOpen = document.getElementById('imageViewer').classList.contains('open');
+      if (event.key === 'Escape') {
+        closeImageViewer();
+        document.getElementById('shareModal').classList.remove('open');
+      }
+      if (viewerOpen) {
+        if (event.key === 'ArrowLeft') navigateViewer(-1);
+        if (event.key === 'ArrowRight') navigateViewer(1);
+      }
+    });
+
+    window.addEventListener('hashchange', renderRoute);
+
+    if (INITIAL_PRODUCT_ID) {
+      window.location.hash = '#p=' + encodeURIComponent(INITIAL_PRODUCT_ID);
+    }
+    renderRoute();
+
+    window.setInterval(backgroundRefreshProducts, 300000);
+  </script>
+</body>
+</html>
